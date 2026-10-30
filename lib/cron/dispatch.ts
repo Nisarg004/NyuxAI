@@ -3,7 +3,7 @@ import { db } from "@/lib/db";
 import { preferences, users } from "@/lib/db/schema";
 import { cronSecretHeader, getInternalBaseUrl } from "@/lib/internal-api";
 import { enqueueJob, runnableJobCount } from "@/lib/jobs/queue";
-import { computeNextRunAt } from "@/lib/schedule";
+import { computeNextRunAt, type DeliveryDays } from "@/lib/schedule";
 
 /**
  * The scheduler's enqueue half. `runDispatch` finds every active user whose delivery
@@ -56,6 +56,7 @@ export type DueUser = {
   deliveryHour: number;
   deliveryMinute: number;
   timezone: string;
+  deliveryDays: DeliveryDays;
 };
 
 /**
@@ -63,13 +64,13 @@ export type DueUser = {
  * is stale — skip it and jump to the next slot after `now`. Exported for tests.
  */
 export function planSlot(user: DueUser, now: Date): { deliver: boolean; nextRunAt: Date } {
-  const { deliveryHour, deliveryMinute, timezone, dueRunAt } = user;
+  const { deliveryHour, deliveryMinute, timezone, dueRunAt, deliveryDays } = user;
   if (dueRunAt.getTime() < now.getTime() - STALE_MS) {
-    return { deliver: false, nextRunAt: computeNextRunAt(deliveryHour, deliveryMinute, timezone, now) };
+    return { deliver: false, nextRunAt: computeNextRunAt(deliveryHour, deliveryMinute, timezone, now, deliveryDays) };
   }
   // The slot after this one — computed from the slot itself, not from `now`, because
   // with lead time the current slot may still be in the future.
-  return { deliver: true, nextRunAt: computeNextRunAt(deliveryHour, deliveryMinute, timezone, dueRunAt) };
+  return { deliver: true, nextRunAt: computeNextRunAt(deliveryHour, deliveryMinute, timezone, dueRunAt, deliveryDays) };
 }
 
 async function fetchDueUsers(horizon: Date): Promise<DueUser[]> {
@@ -81,6 +82,7 @@ async function fetchDueUsers(horizon: Date): Promise<DueUser[]> {
       deliveryHour: preferences.deliveryHour,
       deliveryMinute: preferences.deliveryMinute,
       timezone: preferences.timezone,
+      deliveryDays: preferences.deliveryDays,
     })
     .from(preferences)
     .innerJoin(users, eq(users.id, preferences.userId))

@@ -2,6 +2,7 @@ import { asc, eq } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { digestItems, digests, preferences, users } from "@/lib/db/schema";
 import { getInternalBaseUrl } from "@/lib/internal-api";
+import { feedbackPageUrl } from "@/lib/email-feedback";
 import { POSTAL_ADDRESS } from "@/lib/legal";
 import { unsubscribeHeaders, unsubscribePageUrl } from "@/lib/unsubscribe";
 import type { DigestEmailItem, DigestEmailSector } from "./digest-email";
@@ -17,8 +18,9 @@ export type DeliverResult =
 // a sector that approved nothing still gets an explicit empty entry so the
 // template can say so rather than silently omitting the section.
 function groupBySector(
+  userId: string,
   sectors: string[],
-  items: { sector: string; headline: string; summary: string; whyItMatters: string; sourceUrl: string }[]
+  items: { id: string; sector: string; headline: string; summary: string; whyItMatters: string; sourceUrl: string }[]
 ): DigestEmailSector[] {
   const bySector = new Map<string, DigestEmailItem[]>(sectors.map((s) => [s, []]));
   for (const item of items) {
@@ -27,6 +29,8 @@ function groupBySector(
       summary: item.summary,
       whyItMatters: item.whyItMatters,
       sourceUrl: item.sourceUrl,
+      feedbackUpUrl: feedbackPageUrl(userId, item.id, "up"),
+      feedbackDownUrl: feedbackPageUrl(userId, item.id, "down"),
     });
   }
   return sectors.map((sector) => ({ sector, items: bySector.get(sector) ?? [] }));
@@ -60,7 +64,7 @@ export async function deliverDigest(digestId: string): Promise<DeliverResult> {
     timezone: prefs.timezone,
     sectors: prefs.sectors,
     editorsNote,
-    sectorGroups: groupBySector(prefs.sectors, items),
+    sectorGroups: groupBySector(user.id, prefs.sectors, items),
     archiveUrl: `${appUrl}/archive/${digestId}`,
     preferencesUrl: `${appUrl}/dashboard`,
     unsubscribeUrl: unsubscribePageUrl(user.id),

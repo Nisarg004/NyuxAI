@@ -25,6 +25,8 @@ export const digestStatusEnum = pgEnum("digest_status", [
 // "role": curated and personalised for this reader. "sectors": the shared edition for each
 // chosen sector, built once per sector and bucket and served with no per-user LLM calls.
 export const preferencesModeEnum = pgEnum("preferences_mode", ["sectors", "role"]);
+// Which local weekdays a reader gets a brief on; lib/schedule.ts skips the rest.
+export const deliveryDaysEnum = pgEnum("delivery_days", ["daily", "weekdays"]);
 export const feedbackSignalEnum = pgEnum("feedback_signal", ["up", "down", "save"]);
 
 export const jobKindEnum = pgEnum("job_kind", ["generate", "send"]);
@@ -88,6 +90,7 @@ export const preferences = pgTable("preferences", {
   deliveryHour: integer("delivery_hour").notNull(),
   deliveryMinute: integer("delivery_minute").notNull(),
   timezone: text("timezone").notNull().default("Asia/Kolkata"),
+  deliveryDays: deliveryDaysEnum("delivery_days").notNull().default("daily"),
   depth: depthEnum("depth").notNull().default("standard"),
   keywords: text("keywords").array().notNull().default([]),
   feedbackProfile: text("feedback_profile"),

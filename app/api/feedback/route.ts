@@ -1,10 +1,5 @@
-import { and, eq } from "drizzle-orm";
-import { db } from "@/lib/db";
-import { digestItems, digests, feedback } from "@/lib/db/schema";
 import { isAuthorizedCronCaller } from "@/lib/internal-api";
-import { countSignalsSinceProfileUpdate, regenerateFeedbackProfile } from "@/lib/agents/feedback-profile";
-
-const VALID_SIGNALS = new Set(["up", "down", "save"]);
+import { isFeedbackSignal, recordFeedback } from "@/lib/feedback";
 
 // Requires the CRON_SECRET bearer token — see lib/internal-api.ts. The browser
 // never calls this directly; app/archive/actions.ts resolves the session and
@@ -23,40 +18,18 @@ export async function POST(request: Request) {
 
   const userId = typeof body.userId === "string" ? body.userId : null;
   const digestItemId = typeof body.digestItemId === "string" ? body.digestItemId : null;
-  const signal = typeof body.signal === "string" ? body.signal : null;
+  const signal: unknown = body.signal;
 
-  if (!userId || !digestItemId || !signal || !VALID_SIGNALS.has(signal)) {
+  if (!userId || !digestItemId || !isFeedbackSignal(signal)) {
     return Response.json(
       { success: false, error: "userId, digestItemId, and a valid signal are required" },
       { status: 400 }
     );
   }
 
-  const [item] = await db
-    .select({ id: digestItems.id })
-    .from(digestItems)
-    .innerJoin(digests, eq(digestItems.digestId, digests.id))
-    .where(and(eq(digestItems.id, digestItemId), eq(digests.userId, userId)));
-  if (!item) {
+  const result = await recordFeedback(userId, digestItemId, signal);
+  if (!result.ok) {
     return Response.json({ success: false, error: "Unknown digest item" }, { status: 404 });
   }
-
-  const [row] = await db
-    .insert(feedback)
-    .values({ userId, digestItemId, signal: signal as "up" | "down" | "save" })
-    .returning({ id: feedback.id });
-
-  try {
-    const sinceCount = await countSignalsSinceProfileUpdate(userId);
-    if (sinceCount >= 3) {
-      await regenerateFeedbackProfile(userId);
-    }
-  } catch (err) {
-    console.error(
-      `[feedback] profile regeneration failed for userId=${userId}, feedbackId=${row.id}:`,
-      err
-    );
-  }
-
-  return Response.json({ success: true, id: row.id });
+  return Response.json({ success: true, id: result.id });
 }

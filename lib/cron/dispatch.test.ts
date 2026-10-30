@@ -77,13 +77,14 @@ test(
 );
 
 // 08:00 in Kolkata is 02:30 UTC.
-const slotUser = (dueRunAt: Date): DueUser => ({
+const slotUser = (dueRunAt: Date, deliveryDays: DueUser["deliveryDays"] = "daily"): DueUser => ({
   userId: "u",
   email: "e",
   dueRunAt,
   deliveryHour: 8,
   deliveryMinute: 0,
   timezone: "Asia/Kolkata",
+  deliveryDays,
 });
 
 test("a due slot within the lead window is delivered and rolls to the following day", () => {
@@ -107,4 +108,19 @@ test("a slot weeks stale is skipped and jumps to the next future slot, not the n
   assert.equal(plan.deliver, false);
   assert.equal(plan.nextRunAt.toISOString(), "2026-10-31T02:30:00.000Z");
   assert.ok(plan.nextRunAt > now);
+});
+
+test("a weekdays reader's Friday slot rolls to Monday, never the weekend", () => {
+  const due = new Date("2026-10-30T02:30:00.000Z"); // Fri 08:00 local
+  const plan = planSlot(slotUser(due, "weekdays"), new Date("2026-10-30T02:00:00.000Z"));
+  assert.equal(plan.deliver, true);
+  assert.equal(plan.nextRunAt.toISOString(), "2026-11-02T02:30:00.000Z");
+});
+
+test("a stale weekdays slot skipped on a Saturday jumps to Monday", () => {
+  const due = new Date("2026-10-23T02:30:00.000Z");
+  const now = new Date("2026-10-31T05:00:00.000Z"); // Sat
+  const plan = planSlot(slotUser(due, "weekdays"), now);
+  assert.equal(plan.deliver, false);
+  assert.equal(plan.nextRunAt.toISOString(), "2026-11-02T02:30:00.000Z");
 });

@@ -30,7 +30,7 @@ export type DigestSummary = {
 
 /** Recent digests, each with its top headlines and item count — enough to tell
  * from the list alone which past brief is worth opening. */
-export async function getDigestSummaries(userId: string, limit = 10): Promise<DigestSummary[]> {
+export async function getDigestSummaries(userId: string, limit = 10, offset = 0): Promise<DigestSummary[]> {
   const rows = await db
     .select({
       id: digests.id,
@@ -40,8 +40,9 @@ export async function getDigestSummaries(userId: string, limit = 10): Promise<Di
     })
     .from(digests)
     .where(eq(digests.userId, userId))
-    .orderBy(desc(digests.scheduledFor))
-    .limit(limit);
+    .orderBy(desc(digests.scheduledFor), desc(digests.id))
+    .limit(limit)
+    .offset(offset);
 
   if (rows.length === 0) return [];
 

@@ -11,6 +11,14 @@ test("a signed link verifies and round-trips its payload", () => {
   assert.deepEqual(verifyLink(token, "unsubscribe"), { purpose: "unsubscribe", userId: "u1" });
 });
 
+test("a ref round-trips and is covered by the signature", () => {
+  const token = signLink({ purpose: "feedback", userId: "u1", ref: "item-1" });
+  assert.deepEqual(verifyLink(token, "feedback"), { purpose: "feedback", userId: "u1", ref: "item-1" });
+  const [, sig] = token.split(".");
+  const forged = Buffer.from(JSON.stringify({ p: "feedback", u: "u1", r: "item-2" })).toString("base64url");
+  assert.equal(verifyLink(`${forged}.${sig}`, "feedback"), null);
+});
+
 test("a token is rejected for a different purpose", () => {
   const token = signLink({ purpose: "unsubscribe", userId: "u1" });
   assert.equal(verifyLink(token, "feedback"), null);

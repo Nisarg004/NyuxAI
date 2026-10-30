@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { DateTime } from "luxon";
 
-import { computeNextRunAt, safeTimezone } from "./schedule";
+import { computeNextRunAt, safeDeliveryDays, safeTimezone } from "./schedule";
 
 // Helper: build the UTC instant of a local wall-clock slot, as an ISO string,
 // the same way a reader would reason about it ("07:00 in New York on Mar 8").
@@ -139,4 +139,58 @@ test("exact-match target time (candidate === now) rolls to tomorrow", () => {
 
   // candidate <= nowLocal is inclusive, so this rolls forward a day
   assert.equal(result.toISOString(), "2026-06-16T12:00:00.000Z");
+});
+
+// Delivery days. 2026-10-30 is a Friday; 08:00 in Kolkata is 02:30 UTC.
+
+test("weekdays: Friday after the slot skips the weekend to Monday", () => {
+  const from = new Date("2026-10-30T05:00:00.000Z"); // Fri 10:30 local
+  const result = computeNextRunAt(8, 0, "Asia/Kolkata", from, "weekdays");
+  assert.equal(result.toISOString(), "2026-11-02T02:30:00.000Z"); // Mon 08:00 local
+});
+
+test("weekdays: Friday before the slot still delivers that Friday", () => {
+  const from = new Date("2026-10-30T01:00:00.000Z"); // Fri 06:30 local
+  const result = computeNextRunAt(8, 0, "Asia/Kolkata", from, "weekdays");
+  assert.equal(result.toISOString(), "2026-10-30T02:30:00.000Z");
+});
+
+test("weekdays: a Saturday or Sunday start lands on Monday", () => {
+  const saturday = new Date("2026-10-31T01:00:00.000Z");
+  const sunday = new Date("2026-11-01T12:00:00.000Z");
+  for (const from of [saturday, sunday]) {
+    const result = computeNextRunAt(8, 0, "Asia/Kolkata", from, "weekdays");
+    assert.equal(result.toISOString(), "2026-11-02T02:30:00.000Z");
+  }
+});
+
+test("daily: Friday after the slot rolls to Saturday", () => {
+  const from = new Date("2026-10-30T05:00:00.000Z");
+  const result = computeNextRunAt(8, 0, "Asia/Kolkata", from, "daily");
+  assert.equal(result.toISOString(), "2026-10-31T02:30:00.000Z");
+});
+
+test("weekdays are judged in the reader's zone, not UTC", () => {
+  // Fri 2026-10-30 22:00 in Los Angeles is already Saturday 05:00 UTC.
+  // A 23:00 local slot that evening is still a Friday delivery.
+  const from = new Date("2026-10-31T05:00:00.000Z");
+  const result = computeNextRunAt(23, 0, "America/Los_Angeles", from, "weekdays");
+  assert.equal(result.toISOString(), "2026-10-31T06:00:00.000Z");
+});
+
+test("weekdays: rolling slot to slot never produces a weekend", () => {
+  let slot = new Date("2026-10-26T02:30:00.000Z"); // Mon
+  for (let i = 0; i < 15; i++) {
+    slot = computeNextRunAt(8, 0, "Asia/Kolkata", slot, "weekdays");
+    const weekday = DateTime.fromJSDate(slot, { zone: "Asia/Kolkata" }).weekday;
+    assert.ok(weekday <= 5, `slot ${slot.toISOString()} fell on weekday ${weekday}`);
+  }
+  assert.equal(slot.toISOString(), "2026-11-16T02:30:00.000Z"); // 15 weekdays after Mon Oct 26
+});
+
+test("safeDeliveryDays falls back to daily", () => {
+  assert.equal(safeDeliveryDays("weekdays"), "weekdays");
+  assert.equal(safeDeliveryDays("daily"), "daily");
+  assert.equal(safeDeliveryDays("sundays"), "daily");
+  assert.equal(safeDeliveryDays(null), "daily");
 });

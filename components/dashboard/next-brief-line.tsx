@@ -12,6 +12,7 @@ export function NextBriefLine(props: {
   deliveryMinute: number;
   timezone: string | null;
   nextRunAt: string | null;
+  isActive: boolean;
 }) {
   const [mounted, setMounted] = useState(false);
   const [now, setNow] = useState<Date>(new Date());
@@ -28,7 +29,9 @@ export function NextBriefLine(props: {
   const display = mounted ? getCountdownDisplay({ ...props, now }) : null;
 
   let text: string;
-  if (display === null) {
+  if (!props.isActive) {
+    text = "Your briefs are paused. Resume them from your brief settings.";
+  } else if (display === null) {
     text = "Checking when your next brief arrives…";
   } else if (display.mode === "unscheduled") {
     text = "No delivery time set yet. Add one in your brief settings.";

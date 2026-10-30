@@ -6,9 +6,10 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 // so the derived key is never the raw secret used for the bearer gate.
 //
 // Each token is bound to a `purpose`, so a token minted for one action can't be
-// replayed against another endpoint.
+// replayed against another endpoint. `ref` optionally binds it to one record too
+// (a feedback link names the digest item it is about).
 
-export type LinkPayload = { purpose: string; userId: string };
+export type LinkPayload = { purpose: string; userId: string; ref?: string };
 
 function signingKey(): Buffer {
   const secret = process.env.CRON_SECRET;
@@ -25,7 +26,7 @@ function mac(body: string): Buffer {
 // the email sits in an inbox, so they are minted without an expiry.
 export function signLink(payload: LinkPayload, opts: { expiresInMs?: number; now?: number } = {}): string {
   const exp = opts.expiresInMs === undefined ? undefined : (opts.now ?? Date.now()) + opts.expiresInMs;
-  const body = Buffer.from(JSON.stringify({ p: payload.purpose, u: payload.userId, ...(exp ? { e: exp } : {}) })).toString("base64url");
+  const body = Buffer.from(JSON.stringify({ p: payload.purpose, u: payload.userId, ...(payload.ref ? { r: payload.ref } : {}), ...(exp ? { e: exp } : {}) })).toString("base64url");
   return `${body}.${mac(body).toString("base64url")}`;
 }
 
@@ -42,10 +43,11 @@ export function verifyLink(token: string, purpose: string, now: number = Date.no
   try {
     const parsed: unknown = JSON.parse(Buffer.from(body, "base64url").toString("utf8"));
     if (typeof parsed !== "object" || parsed === null) return null;
-    const { p, u, e } = parsed as { p?: unknown; u?: unknown; e?: unknown };
+    const { p, u, r, e } = parsed as { p?: unknown; u?: unknown; r?: unknown; e?: unknown };
     if (p !== purpose || typeof u !== "string") return null;
+    if (r !== undefined && typeof r !== "string") return null;
     if (e !== undefined && (typeof e !== "number" || e < now)) return null;
-    return { purpose: p, userId: u };
+    return { purpose: p, userId: u, ...(r ? { ref: r } : {}) };
   } catch {
     return null;
   }

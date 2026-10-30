@@ -42,6 +42,7 @@ export default async function DashboardPage() {
               deliveryMinute={preferences.deliveryMinute}
               timezone={preferences.timezone}
               nextRunAt={preferences.nextRunAt ? preferences.nextRunAt.toISOString() : null}
+              isActive={preferences.isActive}
             />
           </div>
         </header>
@@ -80,7 +81,10 @@ export default async function DashboardPage() {
                 deliveryHour={preferences.deliveryHour}
                 deliveryMinute={preferences.deliveryMinute}
                 timezone={preferences.timezone}
+                deliveryDays={preferences.deliveryDays}
                 depth={preferences.depth}
+                roleTitle={user.roleTitle}
+                keywords={preferences.keywords}
                 isActive={preferences.isActive}
               />
             </div>

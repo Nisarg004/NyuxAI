@@ -43,7 +43,9 @@ All timestamps are `timestamptz` (`{ withTimezone: true }`).
 
 - **`users`** — `id`, `email` (unique), `name`, `role_title` (nullable), `created_at`
 - **`preferences`** — `user_id` (fk, unique), `sectors` (text[]), `delivery_hour`,
-  `delivery_minute`, `timezone` (default `Asia/Kolkata`), `mode` (`sectors|role`, default
+  `delivery_minute`, `timezone` (default `Asia/Kolkata`), `delivery_days` (`daily|weekdays`,
+  default `daily`; `computeNextRunAt` in `lib/schedule.ts` never returns an off day, so the
+  dispatcher can't schedule one), `mode` (`sectors|role`, default
   `sectors`), `depth`
   (`brief|standard|deep`, default `standard`), `keywords` (text[]), `feedback_profile`
   (nullable text), `feedback_profile_updated_at`, `next_run_at`, `is_active`
@@ -272,8 +274,15 @@ unsubscribe anyone) plus `List-Unsubscribe` / `List-Unsubscribe-Post` headers po
 `POST /api/webhooks/resend` (Svix signature, `RESEND_WEBHOOK_SECRET`, 503 until set) sets
 `users.email_status` to `bounced` (permanent bounces only) or `complained`; the dispatcher
 and `/api/digest/send-now/run` skip any user whose status isn't `ok`. All sends go through
-`lib/email/send.ts`, which logs instead of sending when `RESEND_API_KEY` is empty. There is
-no UI yet to resume an unsubscribed user (Phase 3 settings).
+`lib/email/send.ts`, which logs instead of sending when `RESEND_API_KEY` is empty. The
+dashboard's Pause / Resume control (`setPaused`, `app/dashboard/actions.ts`) resumes an
+unsubscribed reader and recomputes `next_run_at` from now.
+
+**Email feedback.** Each story in the email carries "More like this" / "Less like this"
+links to `/feedback?t=&s=` (`lib/email-feedback.ts`: a 60-day signed token bound to the
+reader and the digest item via `signLink`'s `ref`). The page only renders a confirm form;
+its POST (`app/feedback/actions.ts`) records the signal through `recordFeedback`
+(`lib/feedback.ts`), the same path `/api/feedback` uses, so scanners can't rate stories.
 
 ## The job queue and cron dispatcher (Phase 6 + 2.1)
 

@@ -20,6 +20,9 @@ export type DigestEmailItem = {
   summary: string;
   whyItMatters: string;
   sourceUrl: string;
+  // Signed links to the /feedback confirm page (lib/email-feedback.ts).
+  feedbackUpUrl: string;
+  feedbackDownUrl: string;
 };
 
 export type DigestEmailSector = {
@@ -104,6 +107,17 @@ function StoryBlock({ item, last }: { item: DigestEmailItem; last: boolean }) {
       <Text style={{ fontFamily: BODY, fontSize: "13px", lineHeight: "18px", margin: 0 }}>
         <Link href={item.sourceUrl} style={{ color: INK, fontWeight: 600, textDecoration: "underline" }}>
           Read the source at {hostOf(item.sourceUrl)}
+        </Link>
+      </Text>
+      <Text style={{ fontFamily: BODY, fontSize: "13px", color: INK_SOFT, lineHeight: "18px", margin: "10px 0 0 0" }}>
+        Useful?
+        <span style={{ display: "inline-block", width: "10px" }}>&nbsp;</span>
+        <Link href={item.feedbackUpUrl} style={{ color: INK_SOFT, textDecoration: "underline" }}>
+          More like this
+        </Link>
+        <span style={{ display: "inline-block", width: "14px" }}>&nbsp;</span>
+        <Link href={item.feedbackDownUrl} style={{ color: INK_SOFT, textDecoration: "underline" }}>
+          Less like this
         </Link>
       </Text>
       {last ? null : <Hr style={{ borderTop: `1px solid ${RULE}`, margin: "24px 0 0 0" }} />}

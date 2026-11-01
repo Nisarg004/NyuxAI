@@ -32,7 +32,7 @@ export function NextBriefLine(props: {
   if (!props.isActive) {
     text = "Your briefs are paused. Resume them from your brief settings.";
   } else if (display === null) {
-    text = "Checking when your next brief arrives…";
+    text = "Your next brief arrives at your usual time.";
   } else if (display.mode === "unscheduled") {
     text = "No delivery time set yet. Add one in your brief settings.";
   } else if (display.mode === "due") {
@@ -51,7 +51,7 @@ export function NextBriefLine(props: {
   }
 
   return (
-    <p className="flex items-start gap-2.5 text-[1.0625rem] leading-[1.5] text-haze" suppressHydrationWarning>
+    <p className="flex items-start gap-2.5 tabular text-body leading-[1.5] text-haze" suppressHydrationWarning>
       <span className="mt-[0.55em] size-2 shrink-0 rounded-full bg-dawn shadow-[0_0_12px_rgb(255_190_138/0.8)]" aria-hidden />
       <span>{text}</span>
     </p>

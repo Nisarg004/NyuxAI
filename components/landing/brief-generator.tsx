@@ -45,7 +45,7 @@ export function BriefGenerator() {
   return (
     <section className="min-w-0">
       <div className="panel p-6 sm:p-8">
-      <p className="text-sm font-medium text-star">Your desks</p>
+      <p className="text-sm font-medium text-star">Your topics</p>
       <div className="mt-3 flex flex-wrap gap-2">
         {SECTORS.map((sector) => {
           const on = selected.includes(sector);
@@ -56,9 +56,7 @@ export function BriefGenerator() {
               onClick={() => toggle(sector)}
               disabled={running || (!on && atCap)}
               aria-pressed={on}
-              className={`rounded-full border px-4 py-2 text-sm transition-colors disabled:opacity-40 ${
-                on ? "border-dawn bg-dawn text-night" : "border-line text-haze hover:border-haze hover:text-star"
-              }`}
+              className="chip disabled:opacity-40"
             >
               {sector}
             </button>
@@ -97,7 +95,7 @@ export function BriefGenerator() {
       {running ? <PipelineProgress summary={summary} /> : null}
 
       {status === "error" && rateLimit ? (
-        <p role="alert" className="mt-6 rounded-[14px] border border-line bg-night-2 p-4 text-[0.975rem] leading-[1.6] text-haze">
+        <p role="alert" className="mt-6 rounded-[14px] border border-line bg-night-2 p-4 text-body-sm leading-[1.6] text-haze">
           You&rsquo;ve built a few sample briefs in the last hour. Try again in about {rateLimit.retryAfterMinutes}{" "}
           {rateLimit.retryAfterMinutes === 1 ? "minute" : "minutes"}, or{" "}
           <Link href="/onboarding" className="text-aurora underline underline-offset-4">
@@ -108,7 +106,7 @@ export function BriefGenerator() {
       ) : null}
 
       {status === "error" && !rateLimit ? (
-        <div role="alert" className="mt-6 rounded-[14px] border border-alarm/40 bg-alarm/10 p-4 text-[0.975rem] leading-[1.6] text-star">
+        <div role="alert" className="mt-6 rounded-[14px] border border-alarm/40 bg-alarm/10 p-4 text-body-sm leading-[1.6] text-star">
           <p>{error ?? "The brief couldn't be built just now. Try again in a moment."}</p>
           <Button
             onClick={build}

@@ -2,7 +2,7 @@
 const STEPS = [
   {
     name: "Curator",
-    body: "Reads the day's stories on your desks and picks the ones that matter for the work you do.",
+    body: "Reads the last day's stories on each topic and picks the ones worth your time.",
   },
   {
     name: "Researcher",
@@ -10,7 +10,7 @@ const STEPS = [
   },
   {
     name: "Writer",
-    body: "Writes a plain summary, and what the story means for someone in your role.",
+    body: "Writes a plain summary and a line on why the story matters. Give us your role and that line is written for it.",
   },
   {
     name: "Editor",
@@ -22,22 +22,21 @@ export function HowItWorks() {
   return (
     <section id="how" className="scroll-mt-6 border-t border-line/60">
       <div className="mx-auto max-w-6xl px-6 py-24">
-        <h2 className="max-w-2xl font-display text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1] tracking-[-0.035em] text-star">
-          Four agents, one brief, every source attached.
+        <h2 className="max-w-2xl font-display text-title font-bold leading-[1] tracking-[-0.035em] text-star">
+          Four steps, one brief, every source attached.
         </h2>
-        <p className="mt-5 max-w-xl text-[1.0625rem] leading-[1.65] text-haze">
-          Nyux works like a small newsroom that only has one reader. Each step hands its work to the next,
-          and nothing ships without a link to where it came from.
+        <p className="mt-5 max-w-xl text-body leading-[1.65] text-haze">
+          Each step hands its work to the next, and no story is sent without a link to where it came from.
         </p>
 
         <ol className="mt-14 grid gap-px overflow-hidden rounded-[20px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step, i) => (
             <li key={step.name} className="relative bg-night-2/90 p-7">
-              <span className="font-display text-5xl font-bold leading-none tracking-[-0.04em] text-line">
+              <span className="font-display text-section font-bold leading-none tracking-[-0.04em] text-haze">
                 {i + 1}
               </span>
               <h3 className="mt-6 font-display text-xl font-semibold tracking-[-0.02em] text-star">{step.name}</h3>
-              <p className="mt-2 text-[0.95rem] leading-[1.6] text-haze">{step.body}</p>
+              <p className="mt-2 text-body-sm leading-[1.6] text-haze">{step.body}</p>
             </li>
           ))}
         </ol>

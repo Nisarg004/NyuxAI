@@ -1,83 +1,56 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { groupBriefsByDay } from "@/lib/brief-index";
+import { groupBriefsByDay, groupRowsByMonth } from "@/lib/brief-index";
 import type { DigestSummary } from "@/lib/data/digests";
 
 function runStatusLabel(status: string): string | null {
-  if (status === "failed") return "Didn’t finish";
+  if (status === "failed") return "Didn\u2019t finish";
   if (status === "generating") return "Being written";
   return null;
 }
 
-/** Past briefs as rows on night: the day, how many stories, the lead headlines. */
-export function DigestList({
-  summaries,
-  timezone,
-}: {
-  summaries: DigestSummary[];
-  timezone: string;
-}) {
-  if (summaries.length === 0) {
-    return (
-      <p className="text-[1.0625rem] leading-[1.65] text-haze">
-        No briefs yet. Send one from Today to see it here.
-      </p>
-    );
-  }
-
-  const rows = groupBriefsByDay(summaries, timezone);
+/** Past briefs by month: the day, its lead headline and how many stories it holds. */
+export function DigestList({ summaries, timezone }: { summaries: DigestSummary[]; timezone: string }) {
+  const months = groupRowsByMonth(groupBriefsByDay(summaries, timezone), timezone);
 
   return (
-    <ul className="divide-y divide-line">
-      {rows.map((row) => {
-        const statusLabel = runStatusLabel(row.status);
-        return (
-          <li key={row.key}>
-            <Link
-              href={`/archive/${row.latestId}`}
-              className="group flex items-start gap-3 rounded-2xl px-3 py-4 transition-colors hover:bg-night/60 sm:px-4"
-            >
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="font-display text-[1.0625rem] font-semibold text-star">
-                    {row.dayLabel}
-                  </span>
-                  <span className="text-sm text-haze">
-                    {row.itemCount} {row.itemCount === 1 ? "story" : "stories"}
-                  </span>
-                  {row.runs > 1 ? (
-                    <span className="rounded-full border border-line px-2 py-0.5 text-xs text-haze">
-                      {row.runs} runs
+    <div className="space-y-8">
+      {months.map((month) => (
+        <section key={month.key} aria-labelledby={`month-${month.key}`}>
+          <h2 id={`month-${month.key}`} className="px-1 font-display text-lg font-semibold text-star">
+            {month.label}
+          </h2>
+          <ul className="panel mt-3 divide-y divide-line p-1 sm:p-2">
+            {month.rows.map((row) => {
+              const statusLabel = runStatusLabel(row.status);
+              const more = row.itemCount - 1;
+              return (
+                <li key={row.key}>
+                  <Link
+                    href={`/archive/${row.latestId}`}
+                    className="group flex min-h-11 items-center gap-3 rounded-2xl px-3 py-3 transition-colors hover:bg-night/60 sm:gap-4 sm:px-4"
+                  >
+                    <span className="tabular w-14 shrink-0 text-sm font-medium text-star">{row.dayLabel}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-body-sm text-star">
+                        {row.headlines[0] ?? "No stories in this brief"}
+                      </span>
+                      <span className="tabular mt-0.5 block text-sm text-haze">
+                        {row.itemCount === 0 ? "" : more > 0 ? `and ${more} more ${more === 1 ? "story" : "stories"}` : "1 story"}
+                        {statusLabel ? <span className={row.status === "failed" ? "text-alarm" : "text-aurora"}> {statusLabel}</span> : null}
+                      </span>
                     </span>
-                  ) : null}
-                  {statusLabel ? (
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-xs ${
-                        row.status === "failed" ? "bg-alarm/15 text-alarm" : "bg-aurora/15 text-aurora"
-                      }`}
-                    >
-                      {statusLabel}
-                    </span>
-                  ) : null}
-                </div>
-                {row.headlines.length > 0 ? (
-                  <ul className="mt-2 space-y-1">
-                    {row.headlines.slice(0, 3).map((h, i) => (
-                      <li key={i} className="truncate text-sm leading-[1.5] text-haze">
-                        {h}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </div>
-              <ChevronRight
-                className="mt-1 size-4 shrink-0 text-haze transition-transform group-hover:translate-x-0.5 group-hover:text-star"
-                aria-hidden
-              />
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
+                    <ChevronRight
+                      className="size-4 shrink-0 text-haze transition-transform group-hover:translate-x-0.5 group-hover:text-star"
+                      aria-hidden
+                    />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
   );
 }

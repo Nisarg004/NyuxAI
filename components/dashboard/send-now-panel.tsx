@@ -19,15 +19,15 @@ export function SendNowPanel() {
       router.refresh();
     }
     if (status === "error") {
-      toast.error(result?.error ?? "The run failed.");
+      toast.error(result?.error ?? "The brief couldn’t be written. Nothing was sent. Try again in a moment.");
     }
   }, [status, result, router]);
 
   return (
     <section>
-      <h2 className="font-display text-lg font-semibold text-star">Can&rsquo;t wait?</h2>
+      <h2 className="font-display text-lg font-semibold text-star">Want one now?</h2>
       <p className="mt-1 text-sm leading-[1.55] text-haze">
-        Build and send a fresh brief now instead of waiting for your usual time.
+        Nyux writes one from the latest stories and emails it to you. Your usual time doesn&rsquo;t change.
       </p>
       <Button variant="outline" onClick={start} disabled={status === "running"} className="mt-3">
         {status === "running" ? "Writing your brief…" : "Send me a brief now"}

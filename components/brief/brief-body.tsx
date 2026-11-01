@@ -8,6 +8,8 @@ type ItemsBySector = {
     summary: string;
     whyItMatters: string;
     sourceUrl: string;
+    sourceName?: string | null;
+    checked?: boolean;
   }[];
 }[];
 
@@ -33,7 +35,7 @@ export function BriefBody({
       {editorsNote ? (
         <aside className="mb-6 rounded-[20px] bg-morning-2 px-5 py-4 sm:px-6 sm:py-5">
           <p className="text-sm font-semibold text-ink">Editor&rsquo;s note</p>
-          <p className="mt-1.5 text-[1.0625rem] leading-[1.6] text-ink">{editorsNote}</p>
+          <p className="mt-1.5 text-body leading-[1.6] text-ink">{editorsNote}</p>
         </aside>
       ) : null}
       {itemsBySector.map(({ sector, items }) => (
@@ -46,6 +48,8 @@ export function BriefBody({
             summary: i.summary,
             whyItMatters: i.whyItMatters,
             sourceUrl: i.sourceUrl,
+            sourceName: i.sourceName,
+            checked: i.checked,
           }))}
           rejected={rejectionsBySector[sector] ?? []}
           existingFeedback={existingFeedback}

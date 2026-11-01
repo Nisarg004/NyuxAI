@@ -22,7 +22,6 @@ export function groupBriefsByDay(
   summaries: DigestSummary[],
   timezone: string
 ): BriefIndexRow[] {
-  const now = DateTime.now().setZone(timezone);
   const byDay = new Map<string, DigestSummary[]>();
 
   for (const summary of summaries) {
@@ -40,7 +39,7 @@ export function groupBriefsByDay(
     const when = DateTime.fromJSDate(latest.sentAt ?? latest.scheduledFor, { zone: timezone });
     rows.push({
       key,
-      dayLabel: when.hasSame(now, "year") ? when.toFormat("d LLL") : when.toFormat("d LLL yyyy"),
+      dayLabel: when.toFormat("ccc d"),
       latestId: latest.id,
       runs: group.length,
       headlines: latest.headlines,
@@ -50,4 +49,22 @@ export function groupBriefsByDay(
   }
 
   return rows.sort((a, b) => (a.key < b.key ? 1 : a.key > b.key ? -1 : 0));
+}
+
+export type BriefIndexMonth = { key: string; label: string; rows: BriefIndexRow[] };
+
+/** Rows arrive newest first and stay that way inside each month. */
+export function groupRowsByMonth(rows: BriefIndexRow[], timezone: string): BriefIndexMonth[] {
+  const months = new Map<string, BriefIndexMonth>();
+  for (const row of rows) {
+    const key = row.key.slice(0, 7);
+    const month = months.get(key) ?? {
+      key,
+      label: DateTime.fromFormat(key, "yyyy-LL", { zone: timezone }).toFormat("LLLL yyyy"),
+      rows: [],
+    };
+    month.rows.push(row);
+    months.set(key, month);
+  }
+  return [...months.values()];
 }

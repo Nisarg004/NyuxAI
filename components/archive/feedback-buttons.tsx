@@ -16,25 +16,22 @@ const OPTIONS: { signal: Signal; label: string; Icon: LucideIcon }[] = [
 /** Small round icon buttons on a morning sheet; the chosen one fills with ink. */
 export function FeedbackButtons({ digestItemId, initial }: { digestItemId: string; initial: Signal | null }) {
   const [signal, setSignal] = useState(initial);
-  const [pending, setPending] = useState(false);
+  const [announcement, setAnnouncement] = useState("");
 
+  // Changes at once and puts the old choice back if the server refuses.
   const send = async (next: Signal) => {
-    setPending(true);
+    const previous = signal;
+    const unsaving = next === "save" && previous === "save";
+    setSignal(unsaving ? null : next);
+    setAnnouncement(unsaving ? "Removed from saved stories." : next === "save" ? "Saved." : "Thanks. Noted.");
     try {
-      // Tapping the filled bookmark takes the save back; thumbs stay one-way choices.
-      if (next === "save" && signal === "save") {
-        const result = await unsaveStory(digestItemId);
-        if (!result.success) throw new Error(result.error ?? "Could not remove this save");
-        setSignal(null);
-        return;
-      }
-      const result = await submitFeedback(digestItemId, next);
-      if (!result.success) throw new Error(result.error ?? "Feedback failed to save");
-      setSignal(next);
+      const result = unsaving ? await unsaveStory(digestItemId) : await submitFeedback(digestItemId, next);
+      if (!result.success) throw new Error(result.error);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Feedback failed to save");
-    } finally {
-      setPending(false);
+      console.error("[feedback] not saved", err);
+      setSignal(previous);
+      setAnnouncement("");
+      toast.error("That didn\u2019t save. Your choice was undone. Try again.");
     }
   };
 
@@ -47,11 +44,10 @@ export function FeedbackButtons({ digestItemId, initial }: { digestItemId: strin
             key={value}
             type="button"
             onClick={() => send(value)}
-            disabled={pending}
             aria-pressed={selected}
             aria-label={value === "save" && selected ? "Unsave this story" : label}
             title={value === "save" && selected ? "Unsave this story" : label}
-            className={`inline-flex size-9 items-center justify-center rounded-full border transition-colors disabled:opacity-50 ${
+            className={`inline-flex size-11 items-center justify-center rounded-full border transition-colors ${
               selected
                 ? "border-ink bg-ink text-morning"
                 : "border-rule bg-morning text-ink-soft hover:border-ink-soft hover:text-ink"
@@ -61,6 +57,9 @@ export function FeedbackButtons({ digestItemId, initial }: { digestItemId: strin
           </button>
         );
       })}
+      <span role="status" className="sr-only">
+        {announcement}
+      </span>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { desc, eq, inArray } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { digestItems, digests, feedback } from "@/lib/db/schema";
+import { getItemTrust } from "./item-trust";
 
 export type SavedStory = {
   id: string;
@@ -10,6 +11,7 @@ export type SavedStory = {
   summary: string;
   whyItMatters: string;
   sourceUrl: string;
+  sourceName: string | null;
   briefDate: Date;
   savedAt: Date;
 };
@@ -51,8 +53,9 @@ export async function getSavedStories(userId: string): Promise<SavedStory[]> {
     .where(inArray(digestItems.id, saved.map(([id]) => id)));
 
   const byId = new Map(rows.map((r) => [r.id, r]));
+  const trust = await getItemTrust(rows.map((r) => r.id));
   return saved.flatMap(([id, s]) => {
     const row = byId.get(id);
-    return row ? [{ ...row, savedAt: s.createdAt }] : [];
+    return row ? [{ ...row, sourceName: trust.get(id)?.sourceName ?? null, savedAt: s.createdAt }] : [];
   });
 }

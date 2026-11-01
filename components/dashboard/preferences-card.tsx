@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { TimezoneField } from "@/components/onboarding/timezone-field";
 import { SECTORS } from "@/lib/sectors";
 import { formatSectorList } from "@/lib/countdown";
 import { setPaused, updatePreferences } from "@/app/dashboard/actions";
@@ -22,10 +23,7 @@ const DAY_OPTIONS = [
   { value: "weekdays", label: "Weekdays" },
 ] as const;
 
-const chip = (selected: boolean) =>
-  `rounded-full border px-3.5 py-1.5 text-sm transition-colors ${
-    selected ? "border-dawn bg-dawn font-medium text-night" : "border-line text-haze hover:border-haze hover:text-star"
-  }`;
+const chip = (selected: boolean) => `chip ${selected ? "chip-on" : ""}`;
 
 // A visually-hidden radio inside a chip label: native keyboard and form semantics,
 // styled through `has-[:checked]` and an aurora ring on focus.
@@ -104,7 +102,7 @@ export function PreferencesCard(props: {
         await setPaused(props.isActive);
         toast.success(props.isActive ? "Paused. No briefs until you resume." : "Resumed. Your next brief is scheduled.");
       } catch (err) {
-        toast.error(err instanceof Error ? err.message : "Couldn’t update delivery");
+        toast.error(err instanceof Error ? err.message : "Couldn’t update delivery. Nothing changed. Try again.");
       }
     });
 
@@ -157,7 +155,6 @@ export function PreferencesCard(props: {
             size="sm"
             onClick={togglePause}
             disabled={pausePending}
-            className="h-9 px-4"
           >
             {props.isActive ? "Pause briefs" : "Resume briefs"}
           </Button>
@@ -173,7 +170,7 @@ export function PreferencesCard(props: {
           await updatePreferences(formData);
           setEditing(false);
         } catch (err) {
-          toast.error(err instanceof Error ? err.message : "Couldn’t save your settings");
+          toast.error(err instanceof Error ? err.message : "Couldn’t save your settings. Nothing changed. Try again.");
         }
       }}
       className="space-y-5"
@@ -246,7 +243,7 @@ export function PreferencesCard(props: {
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="pref-timezone" className="text-haze">Timezone</Label>
-          <Input id="pref-timezone" name="timezone" type="text" defaultValue={props.timezone} required />
+          <TimezoneField id="pref-timezone" initial={props.timezone} />
         </div>
       </div>
 

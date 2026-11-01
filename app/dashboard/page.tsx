@@ -1,6 +1,5 @@
 import { DateTime } from "luxon";
 import { requireUser } from "@/lib/session";
-import { getDigestSummaries } from "@/lib/data/digests";
 import { getDashboardBrief } from "@/lib/data/dashboard-brief";
 import { safeTimezone } from "@/lib/schedule";
 import { Nav } from "@/components/nav";
@@ -8,7 +7,6 @@ import { NextBriefLine } from "@/components/dashboard/next-brief-line";
 import { BriefBody } from "@/components/brief/brief-body";
 import { FirstBriefCta } from "@/components/dashboard/first-brief-cta";
 import { SendNowPanel } from "@/components/dashboard/send-now-panel";
-import { PastBriefs } from "@/components/dashboard/past-briefs";
 import { PreferencesCard } from "@/components/dashboard/preferences-card";
 import { DeleteAccount } from "@/components/dashboard/delete-account";
 
@@ -21,9 +19,7 @@ function greetingFor(hour: number): string {
 
 export default async function DashboardPage() {
   const { user, preferences } = await requireUser();
-  const summaries = await getDigestSummaries(user.id);
   const brief = await getDashboardBrief(user.id, preferences.timezone);
-  const inlineId = brief.kind === "none" ? undefined : brief.detail.digest.id;
   const greeting = greetingFor(DateTime.now().setZone(safeTimezone(preferences.timezone)).hour);
   const firstName = user.name.trim().split(/\s+/)[0] ?? user.name;
 
@@ -32,7 +28,7 @@ export default async function DashboardPage() {
       <Nav current="dashboard" isAdmin={user.role === "admin"} />
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
         <header className="max-w-3xl">
-          <h1 className="font-display text-[clamp(2.25rem,5vw,3.75rem)] font-bold leading-[0.98] tracking-[-0.035em] text-star">
+          <h1 className="font-display text-title font-bold leading-[0.98] tracking-[-0.035em] text-star">
             {greeting}, {firstName}.
           </h1>
           <div className="mt-4">
@@ -58,7 +54,7 @@ export default async function DashboardPage() {
                     {brief.weekday} {brief.dateLabel}
                     {brief.kind === "recent" ? ". Today’s hasn’t been written yet." : ""}
                   </p>
-                  <h2 className="mt-2 font-display text-[clamp(1.875rem,4vw,2.75rem)] font-bold leading-[1.05] tracking-[-0.03em] text-ink">
+                  <h2 className="mt-2 font-display text-section font-bold leading-[1.05] tracking-[-0.03em] text-ink">
                     {brief.kind === "today" ? "Today’s brief" : "Your most recent brief"}
                   </h2>
                 </header>
@@ -95,11 +91,7 @@ export default async function DashboardPage() {
               </div>
             )}
 
-            <PastBriefs summaries={summaries} excludeId={inlineId} timezone={preferences.timezone} />
-
-            <div className="panel p-5">
-              <DeleteAccount />
-            </div>
+            <DeleteAccount />
           </aside>
         </div>
       </main>

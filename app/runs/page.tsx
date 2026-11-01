@@ -12,10 +12,10 @@ export default async function RunsPage() {
       <Nav current="runs" isAdmin />
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
         <header className="max-w-2xl">
-          <h1 className="font-display text-[clamp(2rem,4vw,3.25rem)] font-bold leading-none tracking-[-0.03em] text-star">
+          <h1 className="font-display text-title font-bold leading-none tracking-[-0.03em] text-star">
             Runs
           </h1>
-          <p className="mt-3 text-[1.0625rem] leading-[1.65] text-haze">
+          <p className="mt-3 text-body leading-[1.65] text-haze">
             Every pipeline run, newest first. Open one for the stage-by-stage record.
           </p>
         </header>

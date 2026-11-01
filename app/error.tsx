@@ -14,13 +14,13 @@ export default function ErrorPage({ error, retry }: { error: Error & { digest?: 
   return (
     <main className="horizon flex flex-1 items-center">
       <div className="mx-auto w-full max-w-xl px-6 py-24">
-        <Link href="/" aria-label="Nyux home" className="text-2xl text-star">
+        <Link href="/" aria-label="Nyux home" className="inline-flex min-h-11 items-center text-2xl text-star">
           <Logo />
         </Link>
-        <h1 className="mt-10 font-display text-[clamp(2rem,5vw,3.25rem)] font-bold leading-[1] tracking-[-0.035em] text-star">
+        <h1 className="mt-10 font-display text-title font-bold leading-[1] tracking-[-0.035em] text-star">
           This page didn&rsquo;t load.
         </h1>
-        <p className="mt-4 text-[1.0625rem] leading-[1.65] text-haze">
+        <p className="mt-4 text-body leading-[1.65] text-haze">
           Something went wrong on our side, not yours. Try again, and if it keeps happening, come back in a few
           minutes.
           {error.digest ? <span className="mt-2 block text-sm text-haze/70">Reference: {error.digest}</span> : null}

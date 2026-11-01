@@ -47,7 +47,7 @@ export function SavedStoryList({ stories }: { stories: Story[] }) {
   if (visible.length === 0) {
     return (
       <div className="panel mt-8 p-5 sm:p-6">
-        <p className="text-[1.0625rem] leading-[1.65] text-haze">
+        <p className="text-body leading-[1.65] text-haze">
           No saved stories left. Tap the bookmark under any story in a brief to keep it here.
         </p>
       </div>
@@ -65,19 +65,19 @@ export function SavedStoryList({ stories }: { stories: Story[] }) {
             </span>
             <Link
               href={`/archive/${story.digestId}`}
-              className="underline decoration-rule underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+              className="inline-flex min-h-11 items-center underline decoration-rule underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
             >
               From your {story.briefLabel} brief
             </Link>
           </p>
-          <h2 className="mt-3 font-display text-[1.375rem] font-semibold leading-[1.2] tracking-[-0.015em] text-ink sm:text-[1.5rem]">
+          <h2 className="mt-3 font-display text-story font-semibold leading-[1.2] tracking-[-0.015em] text-ink">
             {story.headline}
           </h2>
-          <p className="mt-3 text-[1.0625rem] leading-[1.65] text-ink/90">{story.summary}</p>
+          <p className="measure mt-3 text-body leading-[1.65] text-ink">{story.summary}</p>
           {story.whyItMatters ? (
-            <div className="mt-4 rounded-2xl border-l-[3px] border-aurora bg-morning-2 px-4 py-3.5 sm:px-5">
+            <div className="measure mt-4 rounded-r-2xl border-l-[3px] border-aurora bg-morning-2 px-4 py-3.5 sm:px-5">
               <p className="text-sm font-semibold text-ink">Why it matters</p>
-              <p className="mt-1 text-[0.975rem] leading-[1.6] text-ink">{story.whyItMatters}</p>
+              <p className="mt-1 text-body-sm leading-[1.6] text-ink">{story.whyItMatters}</p>
             </div>
           ) : null}
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
@@ -85,9 +85,9 @@ export function SavedStoryList({ stories }: { stories: Story[] }) {
               href={story.sourceUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-w-0 items-center gap-1 rounded-full text-sm font-medium text-ink-soft underline decoration-rule underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+              className="inline-flex min-h-11 min-w-0 items-center gap-1 rounded-full text-sm font-medium text-ink underline decoration-ink-soft underline-offset-4 transition-colors hover:decoration-ink"
             >
-              <span className="truncate">Source: {sourceDomain(story.sourceUrl)}</span>
+              <span className="truncate">Read at {story.sourceName ?? sourceDomain(story.sourceUrl)}</span>
               <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
               <span className="sr-only">(opens in a new tab)</span>
             </a>

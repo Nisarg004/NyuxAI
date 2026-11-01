@@ -16,12 +16,19 @@ export async function submitOnboarding(formData: FormData) {
   const name = String(formData.get("name") ?? "").trim();
   const roleTitle = String(formData.get("roleTitle") ?? "").trim() || null;
   const sectors = formData.getAll("sectors").map(String).filter((s) => (SECTORS as readonly string[]).includes(s));
-  const time = String(formData.get("time") ?? "20:00");
+  const time = String(formData.get("time") ?? "07:30");
   const timezone = safeTimezone(String(formData.get("timezone") ?? "Asia/Kolkata"));
 
-  if (!email || !name) {
-    throw new Error("Email and name are required");
-  }
+  // Back to the form with what they typed, never to an error page.
+  const retry = (error: string) => {
+    const params = new URLSearchParams({ error, email, name });
+    if (roleTitle) params.set("role", roleTitle);
+    if (sectors.length) params.set("sectors", sectors.join(","));
+    return `/onboarding?${params.toString()}`;
+  };
+
+  if (!email || !name) redirect(retry("missing"));
+  if (!email.includes("@")) redirect(retry("invalid"));
 
   // Checked before any row is written, so a sprayer can't fill the users table either.
   const ipHash = hashIp(clientIp(await headers()));
@@ -35,17 +42,15 @@ export async function submitOnboarding(formData: FormData) {
   // the same person after an abandoned signup); it can't receive mail until
   // the link is clicked.
   if (!existing || !existing.emailVerifiedAt) {
-    if (sectors.length === 0) {
-      throw new Error("Choose at least one sector");
-    }
+    if (sectors.length === 0) redirect(retry("topics"));
     const user = existing ?? (await db.insert(users).values({ email, name, roleTitle }).returning())[0];
     if (existing) {
       await db.update(users).set({ name, roleTitle }).where(eq(users.id, user.id));
     }
 
     const [hour, minute] = time.split(":").map((n) => parseInt(n, 10));
-    const deliveryHour = Number.isFinite(hour) ? hour : 20;
-    const deliveryMinute = Number.isFinite(minute) ? minute : 0;
+    const deliveryHour = Number.isFinite(hour) ? hour : 7;
+    const deliveryMinute = Number.isFinite(minute) ? minute : 30;
     const values = {
       userId: user.id,
       sectors,
@@ -64,5 +69,5 @@ export async function submitOnboarding(formData: FormData) {
   await track("signup_submitted", { role: Boolean(roleTitle), desks: sectors.length, outcome }).catch((error: unknown) =>
     console.error("[analytics] signup_submitted not recorded", error),
   );
-  redirect(outcome === "rate_limited" ? "/signin?error=rate" : "/signin?sent=1");
+  redirect(outcome === "rate_limited" ? "/signin?error=rate" : `/signin?sent=1&from=onboarding&email=${encodeURIComponent(email)}`);
 }

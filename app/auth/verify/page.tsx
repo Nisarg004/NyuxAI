@@ -17,7 +17,7 @@ export default async function VerifyPage({
 
   return (
     <main className="horizon flex flex-1 flex-col items-center px-4 py-10 sm:px-6 sm:py-16">
-      <Link href="/" aria-label="Nyux home" className="inline-flex text-xl text-star">
+      <Link href="/" aria-label="Nyux home" className="inline-flex min-h-11 items-center text-xl text-star">
         <Logo />
       </Link>
 

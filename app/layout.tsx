@@ -31,19 +31,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-night font-sans text-star">
-        {children}
+        <a
+          href="#content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-dawn focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-night"
+        >
+          Skip to content
+        </a>
+        <div id="content" className="flex flex-1 flex-col">
+          {children}
+        </div>
         <footer className="border-t border-line">
           <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-6 py-8 text-sm text-haze">
             <Logo className="text-lg text-star" />
-            <nav className="flex gap-5">
-              <Link href="/privacy" className="hover:text-star">
+            <nav aria-label="Legal" className="flex gap-5">
+              <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-star">
                 Privacy
               </Link>
-              <Link href="/terms" className="hover:text-star">
+              <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-star">
                 Terms
-              </Link>
-              <Link href="/signin" className="hover:text-star">
-                Sign in
               </Link>
             </nav>
             <span className="ml-auto">&copy; 2026 Nyux</span>

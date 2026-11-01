@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { digestItems, digests, feedback, runs } from "@/lib/db/schema";
 import { summarizeStageLog } from "@/lib/stage-log";
 import { SECTORS } from "@/lib/sectors";
+import { getItemTrust } from "./item-trust";
 
 export async function getDigestDetail(digestId: string, userId: string) {
   const [digest] = await db.select().from(digests).where(and(eq(digests.id, digestId), eq(digests.userId, userId)));
@@ -34,9 +35,13 @@ export async function getDigestDetail(digestId: string, userId: string) {
     if (state.rejected.length > 0) rejectionsBySector[sector] = state.rejected;
   }
 
+  const trust = await getItemTrust(items.map((i) => i.id));
   const itemsBySector = sectorsAtSend.map((sector) => ({
     sector,
-    items: items.filter((i) => i.sector === sector).sort((a, b) => a.rank - b.rank),
+    items: items
+      .filter((i) => i.sector === sector)
+      .sort((a, b) => a.rank - b.rank)
+      .map((i) => ({ ...i, ...trust.get(i.id) })),
   }));
 
   const feedbackRows = items.length

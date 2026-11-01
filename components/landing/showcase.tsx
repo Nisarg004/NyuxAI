@@ -9,13 +9,13 @@ function builtAgo(at: Date) {
 // A real, current edition, exactly as the shared sector brief stored it.
 export function Showcase({ edition }: { edition: ShowcaseEdition }) {
   return (
-    <section className="border-t border-line/60">
+    <section id="sample" className="scroll-mt-6 border-t border-line/60">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-24 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-16">
         <div>
-          <h2 className="font-display text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1] tracking-[-0.035em] text-star">
+          <h2 className="font-display text-title font-bold leading-[1] tracking-[-0.035em] text-star">
             This is what lands in your inbox.
           </h2>
-          <p className="mt-5 text-[1.0625rem] leading-[1.65] text-haze">
+          <p className="mt-5 text-body leading-[1.65] text-haze">
             The top of today&rsquo;s {edition.sector} edition, written {builtAgo(edition.bucketStart)}. Nothing
             here was edited by hand.
           </p>

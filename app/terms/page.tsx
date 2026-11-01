@@ -8,10 +8,10 @@ export const metadata: Metadata = {
 };
 
 const h2 =
-  "mt-12 font-display text-2xl font-bold leading-tight tracking-[-0.02em] text-ink sm:text-[1.75rem]";
-const p = "mt-4 text-[1.0625rem] leading-[1.65] text-ink";
+  "mt-12 font-display text-2xl font-bold leading-tight tracking-[-0.02em] text-ink sm:text-section";
+const p = "mt-4 text-body leading-[1.65] text-ink";
 const ul =
-  "mt-4 list-disc space-y-2 pl-5 text-[1.0625rem] leading-[1.65] text-ink marker:text-ink-soft";
+  "mt-4 list-disc space-y-2 pl-5 text-body leading-[1.65] text-ink marker:text-ink-soft";
 const a =
   "underline decoration-ink-soft/50 underline-offset-4 hover:decoration-ink";
 
@@ -22,14 +22,14 @@ export default function TermsPage() {
         <Link
           href="/"
           aria-label="Nyux home"
-          className="inline-flex text-xl text-star"
+          className="inline-flex min-h-11 items-center text-xl text-star"
         >
           <Logo />
         </Link>
 
         <article className="sheet mt-8 px-6 py-10 sm:px-12 sm:py-14">
           <div className="max-w-[68ch]">
-            <h1 className="font-display text-[clamp(2.25rem,6vw,3.25rem)] font-bold leading-[0.95] tracking-[-0.035em] text-ink">
+            <h1 className="font-display text-title font-bold leading-[0.95] tracking-[-0.035em] text-ink">
               Terms
             </h1>
             <p className="mt-4 text-ink-soft">Last updated: 30 October 2026</p>

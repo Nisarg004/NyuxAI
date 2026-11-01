@@ -6,8 +6,8 @@ export function BriefResult({ brief }: { brief: LandingBrief }) {
 
   if (!hasItems) {
     return (
-      <p className="mt-6 rounded-[14px] border border-line bg-night-2 p-5 text-[0.975rem] leading-[1.6] text-haze">
-        Nothing on those desks cleared the editor in the last day. A daily brief draws on more sources and
+      <p className="mt-6 rounded-[14px] border border-line bg-night-2 p-5 text-body-sm leading-[1.6] text-haze">
+        Nothing on those topics cleared the editor in the last day. A daily brief draws on more sources and
         more time, so tomorrow&rsquo;s will have more to work with.
       </p>
     );
@@ -16,7 +16,7 @@ export function BriefResult({ brief }: { brief: LandingBrief }) {
   return (
     <div className="sheet mt-6 p-6 animate-in fade-in-0 slide-in-from-bottom-4 duration-700 sm:p-10">
       {brief.editorsNote ? (
-        <p className="mb-8 border-l-2 border-aurora pl-4 text-[1.05rem] leading-[1.6] text-ink">
+        <p className="mb-8 border-l-2 border-aurora pl-4 text-body leading-[1.6] text-ink">
           {brief.editorsNote}
         </p>
       ) : null}

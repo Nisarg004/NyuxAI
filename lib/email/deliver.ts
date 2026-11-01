@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { digestItems, digests, preferences, users } from "@/lib/db/schema";
 import { getInternalBaseUrl } from "@/lib/internal-api";
 import { feedbackPageUrl } from "@/lib/email-feedback";
+import { getItemTrust, type ItemTrust } from "@/lib/data/item-trust";
 import { POSTAL_ADDRESS } from "@/lib/legal";
 import { unsubscribeHeaders, unsubscribePageUrl } from "@/lib/unsubscribe";
 import type { DigestEmailItem, DigestEmailSector } from "./digest-email";
@@ -20,7 +21,8 @@ export type DeliverResult =
 function groupBySector(
   userId: string,
   sectors: string[],
-  items: { id: string; sector: string; headline: string; summary: string; whyItMatters: string; sourceUrl: string }[]
+  items: { id: string; sector: string; headline: string; summary: string; whyItMatters: string; sourceUrl: string }[],
+  trust: Map<string, ItemTrust>,
 ): DigestEmailSector[] {
   const bySector = new Map<string, DigestEmailItem[]>(sectors.map((s) => [s, []]));
   for (const item of items) {
@@ -29,6 +31,8 @@ function groupBySector(
       summary: item.summary,
       whyItMatters: item.whyItMatters,
       sourceUrl: item.sourceUrl,
+      sourceName: trust.get(item.id)?.sourceName,
+      checked: trust.get(item.id)?.checked,
       feedbackUpUrl: feedbackPageUrl(userId, item.id, "up"),
       feedbackDownUrl: feedbackPageUrl(userId, item.id, "down"),
     });
@@ -64,7 +68,7 @@ export async function deliverDigest(digestId: string): Promise<DeliverResult> {
     timezone: prefs.timezone,
     sectors: prefs.sectors,
     editorsNote,
-    sectorGroups: groupBySector(user.id, prefs.sectors, items),
+    sectorGroups: groupBySector(user.id, prefs.sectors, items, await getItemTrust(items.map((i) => i.id))),
     archiveUrl: `${appUrl}/archive/${digestId}`,
     preferencesUrl: `${appUrl}/dashboard`,
     unsubscribeUrl: unsubscribePageUrl(user.id),

@@ -25,9 +25,9 @@ export function EmailCapture({ sectors, roleTitle }: { sectors: string[]; roleTi
       <p className="font-display text-2xl font-bold leading-[1.15] tracking-[-0.03em] text-star">
         Get this every day, at the hour you read.
       </p>
-      <p className="mt-2 max-w-lg text-[0.975rem] leading-[1.6] text-haze">
-        Same desks, same four agents, in your inbox each morning. Thumbs up or down on any story and the next
-        brief adjusts.
+      <p className="mt-2 max-w-lg text-body-sm leading-[1.6] text-haze">
+        The same topics, in your inbox at the hour you choose. Add your role and your thumbs up or down shape
+        what the next brief picks.
       </p>
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
         <label htmlFor="capture-email" className="sr-only">

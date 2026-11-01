@@ -17,7 +17,7 @@ function Marker({ status }: { status: Status }) {
 
 function Step({ marker, children }: { marker: Status; children: React.ReactNode }) {
   return (
-    <li className={`flex gap-3 text-[0.95rem] leading-[1.55] ${marker === "pending" ? "text-haze/60" : "text-star"}`}>
+    <li className={`flex gap-3 text-body-sm leading-[1.55] ${marker === "pending" ? "text-haze" : "text-star"}`}>
       <Marker status={marker} />
       <span>{children}</span>
     </li>
@@ -37,7 +37,7 @@ export function PipelineProgress({ summary }: { summary: PipelineSummary }) {
           {summary.totals.selected || "the"} {summary.totals.selected === 1 ? "story" : "stories"} worth your time.
         </Step>
         {summary.curator.selections.slice(0, 5).map((s) => (
-          <li key={s.article_id} className="ml-[1.375rem] border-l border-line pl-3 text-[0.875rem] leading-[1.5] text-haze">
+          <li key={s.article_id} className="ml-[1.375rem] border-l border-line pl-3 text-sm leading-[1.5] text-haze">
             <span className="text-star/90">{s.sector}:</span> {s.reason}
           </li>
         ))}
@@ -75,7 +75,7 @@ export function PipelineProgress({ summary }: { summary: PipelineSummary }) {
       </ul>
 
       {summary.notes.length > 0 ? (
-        <ul className="mt-4 space-y-1 border-t border-line pt-3 text-[0.875rem] leading-[1.5] text-haze">
+        <ul className="mt-4 space-y-1 border-t border-line pt-3 text-sm leading-[1.5] text-haze">
           {summary.notes.map((note, i) => (
             <li key={i}>{note}</li>
           ))}

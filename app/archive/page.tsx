@@ -4,11 +4,12 @@ import { requireUser } from "@/lib/session";
 import { getDigestSummaries } from "@/lib/data/digests";
 import { Nav } from "@/components/nav";
 import { DigestList } from "@/components/archive/digest-list";
+import { Button } from "@/components/ui/button";
 
 const PAGE_SIZE = 20;
 
 const pageLink =
-  "inline-flex items-center gap-1 rounded-full border border-line px-4 py-2 text-sm text-star transition-colors hover:border-haze hover:bg-night-2";
+  "inline-flex min-h-11 items-center gap-1 rounded-full border border-line px-4 text-sm text-star transition-colors hover:border-haze hover:bg-night-2";
 
 export default async function ArchivePage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const { user, preferences } = await requireUser();
@@ -27,21 +28,23 @@ export default async function ArchivePage({ searchParams }: { searchParams: Prom
       <Nav current="archive" isAdmin={user.role === "admin"} />
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
         <header>
-          <h1 className="font-display text-[clamp(2rem,4vw,3.25rem)] font-bold leading-none tracking-[-0.03em] text-star">
+          <h1 className="font-display text-title font-bold leading-none tracking-[-0.03em] text-star">
             Past briefs
           </h1>
-          <p className="mt-3 text-[1.0625rem] leading-[1.65] text-haze">
-            Everything Nyux has written for {user.name}, newest first.
+          <p className="mt-3 text-body leading-[1.65] text-haze">
+            Every brief Nyux has written for you, newest first.
           </p>
         </header>
-        <div className="panel mt-8 p-2 sm:p-3">
-          {summaries.length === 0 && page > 1 ? (
-            <p className="px-3 py-4 text-[1.0625rem] leading-[1.65] text-haze">
-              No briefs this far back.{" "}
-              <Link href="/archive" className="text-aurora underline underline-offset-4 hover:text-star">
-                Back to the newest
-              </Link>
-            </p>
+        <div className="mt-8">
+          {summaries.length === 0 ? (
+            <div className="panel p-5 sm:p-6">
+              <p className="text-body leading-[1.65] text-haze">
+                {page > 1 ? "No briefs this far back." : "Your briefs will collect here once the first one is written."}
+              </p>
+              <Button asChild className="mt-4" variant="outline">
+                <Link href={page > 1 ? "/archive" : "/dashboard"}>{page > 1 ? "Back to the newest" : "Go to today"}</Link>
+              </Button>
+            </div>
           ) : (
             <DigestList summaries={summaries} timezone={preferences.timezone} />
           )}
@@ -56,7 +59,7 @@ export default async function ArchivePage({ searchParams }: { searchParams: Prom
             ) : (
               <span />
             )}
-            <span className="text-sm text-haze">Page {page}</span>
+            <span className="tabular text-sm text-haze">Page {page}</span>
             {hasOlder ? (
               <Link href={href(page + 1)} className={pageLink}>
                 Older

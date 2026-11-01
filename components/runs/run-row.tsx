@@ -64,7 +64,7 @@ export function RunRow({ run, timezone }: { run: Run; timezone: string }) {
                 {summary.curator.selections.length > 0 ? (
                   <div>
                     <p className="font-medium text-star">Curator reasons</p>
-                    <ul className="mt-2 space-y-1.5 text-[0.9rem] leading-[1.55] text-haze">
+                    <ul className="mt-2 space-y-1.5 text-body-sm leading-[1.55] text-haze">
                       {summary.curator.selections.map((s) => (
                         <li key={s.article_id}>
                           <span className="font-medium text-aurora">{s.sector}</span>{" "}
@@ -78,7 +78,7 @@ export function RunRow({ run, timezone }: { run: Run; timezone: string }) {
                   state.rejected.length > 0 ? (
                     <div key={sector}>
                       <p className="font-medium text-star">Rejected in {sector}</p>
-                      <ul className="mt-2 space-y-1.5 text-[0.9rem] leading-[1.55] text-haze">
+                      <ul className="mt-2 space-y-1.5 text-body-sm leading-[1.55] text-haze">
                         {state.rejected.map((r, i) => (
                           <li key={i}>{r.reason}</li>
                         ))}
@@ -86,7 +86,7 @@ export function RunRow({ run, timezone }: { run: Run; timezone: string }) {
                     </div>
                   ) : null
                 )}
-                <p className="text-[0.9rem] text-haze">
+                <p className="text-body-sm text-haze">
                   {summary.totals.selected} selected, {summary.totals.fetched} fetched,{" "}
                   {summary.totals.approved} approved, {summary.totals.rejected} rejected
                 </p>

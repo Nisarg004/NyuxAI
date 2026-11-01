@@ -19,11 +19,7 @@ export function SectorPicker({ initialSelected = [] }: { initialSelected?: strin
             type="button"
             onClick={() => toggle(sector)}
             aria-pressed={selected.includes(sector)}
-            className={`h-9 rounded-full border px-4 text-sm font-medium transition-colors ${
-              selected.includes(sector)
-                ? "border-dawn bg-dawn text-night"
-                : "border-line text-haze hover:border-haze hover:text-star"
-            }`}
+            className="chip"
           >
             {sector}
           </button>
@@ -33,7 +29,7 @@ export function SectorPicker({ initialSelected = [] }: { initialSelected?: strin
         <input key={s} type="hidden" name="sectors" value={s} />
       ))}
       {selected.length === 0 ? (
-        <p className="mt-3 text-sm text-haze">Choose at least one desk.</p>
+        <p className="mt-3 text-sm text-haze">Choose at least one topic.</p>
       ) : null}
     </div>
   );

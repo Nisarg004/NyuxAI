@@ -71,6 +71,14 @@
 
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
+
+  /* The one type scale. Tailwind's text-sm (0.875rem) and text-xs sit below these. */
+  --text-hero: clamp(2.5rem, 5.2vw, 4.5rem);
+  --text-title: clamp(2rem, 4vw, 3.25rem);
+  --text-section: clamp(1.75rem, 3.5vw, 2.5rem);
+  --text-story: clamp(1.375rem, 2vw, 1.5rem);
+  --text-body: 1.0625rem;
+  --text-body-sm: 0.9375rem;
 }
 
 :root {
@@ -131,6 +139,13 @@
     outline: 2px solid var(--color-aurora);
     outline-offset: 3px;
   }
+  .sheet :focus-visible {
+    outline-color: var(--color-ink);
+  }
+  time,
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 @layer components {
@@ -153,6 +168,37 @@
     background: color-mix(in oklab, var(--color-night-2) 85%, transparent);
     border: 1px solid var(--color-line);
     border-radius: 20px;
+  }
+  /* Reading measure for story text: about 65 characters. */
+  .measure {
+    max-width: 34rem;
+  }
+  /* A selectable pill: 44px tall so it can be tapped. */
+  .chip {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    border-radius: 9999px;
+    border: 1px solid var(--color-line);
+    padding-inline: 1rem;
+    font-size: 0.875rem;
+    color: var(--color-haze);
+    transition: color 150ms, background-color 150ms, border-color 150ms;
+  }
+  .chip:hover {
+    border-color: var(--color-haze);
+    color: var(--color-star);
+  }
+  .chip[aria-pressed="true"],
+  .chip-on {
+    border-color: var(--color-dawn);
+    background: var(--color-dawn);
+    color: var(--color-night);
+    font-weight: 500;
+  }
+  .chip[aria-pressed="true"]:hover,
+  .chip-on:hover {
+    color: var(--color-night);
   }
   /* The faint glow of the horizon behind night pages. */
   .horizon {

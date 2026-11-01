@@ -40,10 +40,10 @@ export function useLandingBrief() {
       }
 
       if (!res.ok || !res.body) {
-        let message = "The desk couldn't start a run just now.";
+        let message = "The brief couldn't start just now. Try again in a moment.";
         try {
           const data = (await res.json()) as { error?: string };
-          if (data.error === "invalid_sectors") message = "Pick one to three desks first.";
+          if (data.error === "invalid_sectors") message = "Pick one to three topics first.";
         } catch {
           // non-JSON body — keep the default message
         }

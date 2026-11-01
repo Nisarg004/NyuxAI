@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { Bookmark, ThumbsDown, ThumbsUp, type LucideIcon } from "lucide-react";
-import { submitFeedback } from "@/app/archive/actions";
+import { submitFeedback, unsaveStory } from "@/app/archive/actions";
 
 type Signal = "up" | "down" | "save";
 
@@ -21,6 +21,13 @@ export function FeedbackButtons({ digestItemId, initial }: { digestItemId: strin
   const send = async (next: Signal) => {
     setPending(true);
     try {
+      // Tapping the filled bookmark takes the save back; thumbs stay one-way choices.
+      if (next === "save" && signal === "save") {
+        const result = await unsaveStory(digestItemId);
+        if (!result.success) throw new Error(result.error ?? "Could not remove this save");
+        setSignal(null);
+        return;
+      }
       const result = await submitFeedback(digestItemId, next);
       if (!result.success) throw new Error(result.error ?? "Feedback failed to save");
       setSignal(next);
@@ -42,8 +49,8 @@ export function FeedbackButtons({ digestItemId, initial }: { digestItemId: strin
             onClick={() => send(value)}
             disabled={pending}
             aria-pressed={selected}
-            aria-label={label}
-            title={label}
+            aria-label={value === "save" && selected ? "Unsave this story" : label}
+            title={value === "save" && selected ? "Unsave this story" : label}
             className={`inline-flex size-9 items-center justify-center rounded-full border transition-colors disabled:opacity-50 ${
               selected
                 ? "border-ink bg-ink text-morning"

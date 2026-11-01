@@ -1,6 +1,6 @@
 name: dispatch
 
-# Fires the Brieff scheduler. Every 15 minutes it POSTs to /api/cron/dispatch on
+# Fires the Nyux scheduler. Every 15 minutes it POSTs to /api/cron/dispatch on
 # the deployed app, which queues a generate job for every user whose delivery time
 # is within the next 45 minutes and starts parallel workers (in the background, on
 # the server) to build those briefs ahead of time. The same tick also starts workers

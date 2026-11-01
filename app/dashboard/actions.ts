@@ -8,7 +8,7 @@ import { computeNextRunAt, safeDeliveryDays, safeTimezone } from "@/lib/schedule
 import { getSessionUserId } from "@/lib/session";
 import { SECTORS } from "@/lib/sectors";
 
-const DEPTHS = ["brief", "standard", "deep"] as const;
+const DEPTHS = ["brief", "standard"] as const;
 type Depth = (typeof DEPTHS)[number];
 
 const MAX_KEYWORDS = 10;

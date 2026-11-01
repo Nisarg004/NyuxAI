@@ -8,7 +8,7 @@ config({ path: ".env.local" });
  * the workers itself (see app/api/cron/dispatch/route.ts), so this is all a demo needs.
  *
  *   npm run watch                                  # -> http://localhost:3000
- *   BASE_URL=https://brieff-nine.vercel.app npm run watch
+ *   BASE_URL=https://your-app.vercel.app npm run watch
  *
  * Reads CRON_SECRET from .env.local (same as the other scripts). Ctrl-C to stop.
  */

@@ -1,18 +1,18 @@
 @AGENTS.md
 
-# Brieff — project reference for Claude Code
+# Nyux — project reference for Claude Code
 
-Brieff is a personalized-news-briefing app: a four-agent pipeline (Curator → Researcher →
+Nyux (formerly Brieff) is a personalized-news-briefing app: a four-agent pipeline (Curator → Researcher →
 Writer → Editor, with Writer/Editor results shared across users per article) builds a sourced daily brief per user, sent by email and readable in-app,
 with a thumbs up/down feedback loop that reshapes future curation. Full original build
 spec (phases 1–7): `files/CC.md`. Phases 1–7 are built. Phase 6 (cron scheduler) was
 skipped for a long time and then added: `POST /api/cron/dispatch` reads `next_run_at`,
 enqueues a generate job per due user and rolls the slot forward (workers do the work);
 `.github/workflows/dispatch.yml` polls it every 15 min and `npm run watch` polls it every
-60s for demos. See "The job queue and cron dispatcher" below. The current UI is a warm-newsprint/ink/oxblood editorial design (Fraunces +
-Hanken Grotesk, no monospace, "desk"/"edition" language) — this superseded an earlier
-dark-mode/amber direction described in CC.md's Phase 5 section; treat that section as
-historical.
+60s for demos. See "The job queue and cron dispatcher" below. The current UI is the night and morning design (Bricolage Grotesque + Geist, tokens in
+`app/globals.css`); it superseded every earlier direction described in CC.md, so treat those
+sections as historical. Cookie and HMAC salt names still say `brieff` on purpose: renaming them
+would sign everyone out and break links already in inboxes.
 
 ## Commands
 
@@ -20,7 +20,7 @@ historical.
 npm run dev              # start the app (http://localhost:3000)
 npm run build            # production build
 npm run lint             # eslint
-npm test                 # node --test over lib/**/*.test.ts (needs DATABASE_URL — see below)
+npm test                 # node --test over lib/**/*.test.ts (needs a local DATABASE_URL — see below)
 node --import tsx --test lib/cron/dispatch.test.ts   # run a single test file
 
 npm run db:generate      # regenerate Drizzle migrations from lib/db/schema.ts
@@ -32,10 +32,15 @@ npm run digest:test <userId>   # run the full pipeline for one user, dry-run, no
 npm run watch             # poll /api/cron/dispatch every 60s against BASE_URL (demo mode)
 ```
 
+`npm test`, `db:*`, `digest:test` and `landing:test` run `scripts/require-local-db.ts` first: they
+refuse a non-local `DATABASE_URL` or a set `RESEND_API_KEY`, because `.env.local` may point at
+production. Run them as `DATABASE_URL=postgresql://user@localhost:54329/brieff_dev RESEND_API_KEY= npm test`.
+`ALLOW_NON_LOCAL_DB=yes` is the deliberate override (e.g. applying a migration to production).
+
 `MODEL_WRITER` and `MODEL_FAST` env vars are required at import time (`lib/agents/models.ts`
 throws if either is unset). `lib/cron/dispatch.test.ts` needs a reachable `DATABASE_URL` —
 it fails with a Postgres connection error, not a logic error, if the DB isn't reachable
-(e.g. no local Postgres, or a stale/pooler-only connection string).
+(e.g. no local Postgres).
 
 ## Database schema (`lib/db/schema.ts`)
 

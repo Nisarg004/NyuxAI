@@ -12,9 +12,10 @@ import { setPaused, updatePreferences } from "@/app/dashboard/actions";
 const DEPTH_OPTIONS = [
   { value: "brief", label: "Brief", hint: "One sentence per story, for a quick scan." },
   { value: "standard", label: "Standard", hint: "A short summary of each story." },
-  // lib/agents/depth.ts: deep currently reads as standard, and the hint says so.
-  { value: "deep", label: "Deep", hint: "Reads like standard for now. Longer write-ups are on the way." },
 ] as const;
+
+// Readers who chose the retired "deep" option read and edit as standard.
+const visibleDepth = (depth: string) => (depth === "deep" ? "standard" : depth);
 
 const DAY_OPTIONS = [
   { value: "daily", label: "Every day" },
@@ -79,12 +80,12 @@ export function PreferencesCard(props: {
 }) {
   const [editing, setEditing] = useState(false);
   const [sectors, setSectors] = useState(props.sectors);
-  const [depth, setDepth] = useState(props.depth);
+  const [depth, setDepth] = useState(visibleDepth(props.depth));
   const [deliveryDays, setDeliveryDays] = useState(props.deliveryDays);
   const [pausePending, startPause] = useTransition();
   const pad = (n: number) => n.toString().padStart(2, "0");
   const currentTime = `${pad(props.deliveryHour)}:${pad(props.deliveryMinute)}`;
-  const depthLabel = DEPTH_OPTIONS.find((d) => d.value === props.depth)?.label ?? props.depth;
+  const depthLabel = DEPTH_OPTIONS.find((d) => d.value === visibleDepth(props.depth))?.label ?? "Standard";
   const daysLabel = props.deliveryDays === "weekdays" ? "weekdays" : "every day";
 
   const toggleSector = (sector: string) => {
@@ -93,7 +94,7 @@ export function PreferencesCard(props: {
 
   const resetForm = () => {
     setSectors(props.sectors);
-    setDepth(props.depth);
+    setDepth(visibleDepth(props.depth));
     setDeliveryDays(props.deliveryDays);
   };
 

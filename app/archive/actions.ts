@@ -1,6 +1,7 @@
 "use server";
 
 import { getSessionUserId } from "@/lib/session";
+import { removeSave } from "@/lib/feedback";
 import { cronSecretHeader, getInternalBaseUrl } from "@/lib/internal-api";
 
 /**
@@ -29,4 +30,12 @@ export async function submitFeedback(
     return { success: false, error: data.error ?? "Feedback failed to save" };
   }
   return { success: true, id: data.id };
+}
+
+/** Writes straight to the database: it costs nothing and only ever touches the caller's rows. */
+export async function unsaveStory(digestItemId: string): Promise<{ success: boolean; error?: string }> {
+  const userId = await getSessionUserId();
+  if (!userId) return { success: false, error: "No session" };
+  await removeSave(userId, digestItemId);
+  return { success: true };
 }

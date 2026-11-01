@@ -3,11 +3,16 @@ config({ path: ".env.local" });
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import * as schema from "./schema";
+import { localDatabaseProblem } from "./local-guard";
 
 const connectionString = process.env.DATABASE_URL;
 if (!connectionString) {
   throw new Error("DATABASE_URL is not set");
 }
+
+// `node --test` sets NODE_TEST_CONTEXT, so running one test file directly is guarded too.
+const testProblem = process.env.NODE_TEST_CONTEXT ? localDatabaseProblem(process.env) : null;
+if (testProblem) throw new Error(`Refusing to run tests: ${testProblem}`);
 
 // `next dev` re-evaluates modules on every hot reload. Without a cached
 // client each reload opens a fresh pool and the old one lingers until the

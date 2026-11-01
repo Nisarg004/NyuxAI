@@ -7,15 +7,15 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
-    "db:seed": "tsx lib/db/seed.ts",
-    "db:sync-sources": "tsx scripts/sync-sources.ts",
-    "db:studio": "drizzle-kit studio",
-    "digest:test": "tsx scripts/digest-test.ts",
+    "db:generate": "tsx scripts/require-local-db.ts && drizzle-kit generate",
+    "db:migrate": "tsx scripts/require-local-db.ts && drizzle-kit migrate",
+    "db:seed": "tsx scripts/require-local-db.ts && tsx lib/db/seed.ts",
+    "db:sync-sources": "tsx scripts/require-local-db.ts && tsx scripts/sync-sources.ts",
+    "db:studio": "tsx scripts/require-local-db.ts && drizzle-kit studio",
+    "digest:test": "tsx scripts/require-local-db.ts && tsx scripts/digest-test.ts",
     "watch": "tsx scripts/watch.ts",
-    "landing:test": "tsx scripts/landing-test.ts",
-    "test": "node --import tsx --test \"lib/**/*.test.ts\""
+    "landing:test": "tsx scripts/require-local-db.ts && tsx scripts/landing-test.ts",
+    "test": "tsx scripts/require-local-db.ts && node --import tsx --test \"lib/**/*.test.ts\""
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",

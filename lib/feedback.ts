@@ -44,3 +44,10 @@ export async function recordFeedback(
 
   return { ok: true, id: row.id };
 }
+
+/** Removes this reader's saves on a story, so any earlier thumb becomes the latest signal again. */
+export async function removeSave(userId: string, digestItemId: string): Promise<void> {
+  await db
+    .delete(feedback)
+    .where(and(eq(feedback.userId, userId), eq(feedback.digestItemId, digestItemId), eq(feedback.signal, "save")));
+}

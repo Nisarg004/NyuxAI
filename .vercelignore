@@ -8,3 +8,5 @@ docs
 node_modules
 tsconfig.tsbuildinfo
 scripts/_tmp-*
+.private
+bench

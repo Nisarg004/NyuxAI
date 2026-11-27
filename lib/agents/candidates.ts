@@ -114,6 +114,21 @@ export async function selectCandidates(opts: {
   };
 }
 
+// The pool from before story clustering (c5352c8): the newest 150 articles, duplicates included.
+// Only benchmarks use it (BENCH_CURATOR_POOL=legacy, scripts/bench-tokens.ts).
+export const LEGACY_CANDIDATE_LIMIT = 150;
+export async function selectLegacyCandidates(sectors: string[], limit: number = LEGACY_CANDIDATE_LIMIT): Promise<CandidateArticle[]> {
+  const cutoff = new Date(Date.now() - CANDIDATE_WINDOW_MS);
+  const rows = await db
+    .select({ id: articles.id, title: articles.title, excerpt: articles.excerpt, sector: articles.sector, publishedAt: articles.publishedAt, source: sources.name })
+    .from(articles)
+    .innerJoin(sources, eq(articles.sourceId, sources.id))
+    .where(and(inArray(articles.sector, sectors), gte(articles.fetchedAt, cutoff)))
+    .orderBy(desc(articles.publishedAt))
+    .limit(limit);
+  return rows.map((row) => ({ ...row, publishedAt: row.publishedAt ? row.publishedAt.toISOString() : null, outlets: 1 }));
+}
+
 // Text that stands in for the reader when ranking candidates by embedding similarity.
 export function profileQuery(p: { roleTitle: string | null; keywords: string[]; feedbackProfile: string | null }): string | null {
   const parts = [p.roleTitle, p.keywords.length > 0 ? `Interests: ${p.keywords.join(", ")}` : null, p.feedbackProfile].filter((x): x is string => Boolean(x?.trim()));

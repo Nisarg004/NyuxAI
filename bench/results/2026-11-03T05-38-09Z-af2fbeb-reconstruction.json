@@ -1,0 +1,339 @@
+{
+  "benchmark": "af2fbeb-reconstruction",
+  "measuredAt": "2026-11-03T07:56:42.263Z",
+  "modelFast": "gpt-5.6-luna",
+  "modelWriter": "gpt-5.6-terra",
+  "n": 10,
+  "summary": {
+    "parallel": {
+      "n": 0,
+      "excluded": 10
+    },
+    "sequential": {
+      "n": 0,
+      "excluded": 10
+    }
+  },
+  "runs": [
+    {
+      "strategy": "parallel",
+      "totalMs": 2815,
+      "success": false,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ],
+      "stages": [
+        {
+          "stage": "curator",
+          "sector": null,
+          "durationMs": 2810
+        }
+      ]
+    },
+    {
+      "strategy": "sequential",
+      "totalMs": 2596,
+      "success": false,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ],
+      "stages": [
+        {
+          "stage": "curator",
+          "sector": null,
+          "durationMs": 2591
+        }
+      ]
+    },
+    {
+      "strategy": "sequential",
+      "totalMs": 949569,
+      "success": false,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ],
+      "stages": [
+        {
+          "stage": "curator",
+          "sector": null,
+          "durationMs": 949571
+        }
+      ]
+    },
+    {
+      "strategy": "parallel",
+      "totalMs": 2888,
+      "success": false,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ],
+      "stages": [
+        {
+          "stage": "curator",
+          "sector": null,
+          "durationMs": 2882
+        }
+      ]
+    },
+    {
+      "strategy": "parallel",
+      "totalMs": 1057421,
+      "success": false,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ],
+      "stages": [
+        {
+          "stage": "curator",
+          "sector": null,
+          "durationMs": 1057425
+        }
+      ]
+    },
+    {
+      "strategy": "sequential",
+      "totalMs": 2661,
+      "success": false,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ],
+      "stages": [
+        {
+          "stage": "curator",
+          "sector": null,
+          "durationMs": 2656
+        }
+      ]
+    },
+    {
+      "strategy": "sequential",
+      "totalMs": 10616,
+      "success": false,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ],
+      "stages": [
+        {
+          "stage": "curator",
+          "sector": null,
+          "durationMs": 10612
+        }
+      ]
+    },
+    {
+      "strategy": "parallel",
+      "totalMs": 2766,
+      "success": false,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ],
+      "stages": [
+        {
+          "stage": "curator",
+          "sector": null,
+          "durationMs": 2762
+        }
+      ]
+    },
+    {
+      "strategy": "parallel",
+      "totalMs": 1061241,
+      "success": false,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ],
+      "stages": [
+        {
+          "stage": "curator",
+          "sector": null,
+          "durationMs": 1061242
+        }
+      ]
+    },
+    {
+      "strategy": "sequential",
+      "totalMs": 2771,
+      "success": false,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ],
+      "stages": [
+        {
+          "stage": "curator",
+          "sector": null,
+          "durationMs": 2766
+        }
+      ]
+    },
+    {
+      "strategy": "sequential",
+      "totalMs": 570261,
+      "success": false,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ],
+      "stages": [
+        {
+          "stage": "curator",
+          "sector": null,
+          "durationMs": 570262
+        }
+      ]
+    },
+    {
+      "strategy": "parallel",
+      "totalMs": 2561,
+      "success": false,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ],
+      "stages": [
+        {
+          "stage": "curator",
+          "sector": null,
+          "durationMs": 2556
+        }
+      ]
+    },
+    {
+      "strategy": "parallel",
+      "totalMs": 2594,
+      "success": false,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ],
+      "stages": [
+        {
+          "stage": "curator",
+          "sector": null,
+          "durationMs": 2590
+        }
+      ]
+    },
+    {
+      "strategy": "sequential",
+      "totalMs": 992675,
+      "success": false,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ],
+      "stages": [
+        {
+          "stage": "curator",
+          "sector": null,
+          "durationMs": 992678
+        }
+      ]
+    },
+    {
+      "strategy": "sequential",
+      "totalMs": 2612,
+      "success": false,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ],
+      "stages": [
+        {
+          "stage": "curator",
+          "sector": null,
+          "durationMs": 2607
+        }
+      ]
+    },
+    {
+      "strategy": "parallel",
+      "totalMs": 903468,
+      "success": false,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ],
+      "stages": [
+        {
+          "stage": "curator",
+          "sector": null,
+          "durationMs": 903471
+        }
+      ]
+    },
+    {
+      "strategy": "parallel",
+      "totalMs": 2641,
+      "success": false,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ],
+      "stages": [
+        {
+          "stage": "curator",
+          "sector": null,
+          "durationMs": 2635
+        }
+      ]
+    },
+    {
+      "strategy": "sequential",
+      "totalMs": 950570,
+      "success": false,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ],
+      "stages": [
+        {
+          "stage": "curator",
+          "sector": null,
+          "durationMs": 950562
+        }
+      ]
+    },
+    {
+      "strategy": "sequential",
+      "totalMs": 2727,
+      "success": false,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ],
+      "stages": [
+        {
+          "stage": "curator",
+          "sector": null,
+          "durationMs": 2722
+        }
+      ]
+    },
+    {
+      "strategy": "parallel",
+      "totalMs": 801420,
+      "success": false,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ],
+      "stages": [
+        {
+          "stage": "curator",
+          "sector": null,
+          "durationMs": 801422
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+diff --git a/lib/agents/pipeline.ts b/lib/agents/pipeline.ts
+index 7e940b6..42d99c3 100644
+--- a/lib/agents/pipeline.ts
++++ b/lib/agents/pipeline.ts
+@@ -202,15 +202,20 @@ export async function generateDigest(userId: string, opts: { dryRun: boolean }):
+       bySector.set(item.sector, bucket);
+     }
+ 
+-    const sectorResults = await Promise.all(
+-      [...bySector.entries()].map(([sector, items]) =>
+-        runSectorPipeline(sector, items, stageLog, {
+-          userName: user.name,
+-          roleTitle: user.roleTitle,
+-          depth: prefs.depth,
+-        })
+-      )
+-    );
++    const runSector = ([sector, items]: [string, ResearchedItem[]]) =>
++      runSectorPipeline(sector, items, stageLog, {
++        userName: user.name,
++        roleTitle: user.roleTitle,
++        depth: prefs.depth,
++      });
++    let sectorResults: SectorResult[];
++    if (process.env.BENCH_SECTOR_STRATEGY === "sequential") {
++      // Reconstruction of the uncommitted pre-af2fbeb behaviour: one sector at a time.
++      sectorResults = [];
++      for (const entry of bySector.entries()) sectorResults.push(await runSector(entry));
++    } else {
++      sectorResults = await Promise.all([...bySector.entries()].map(runSector));
++    }
+ 
+     const failedSectors = sectorResults.filter((r) => r.writerError || r.editorError);
+     if (failedSectors.length > 0) {

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { articleBriefs, articles, sources } from "@/lib/db/schema";
-import { ensureBriefs } from "@/lib/agents/article-brief";
+import { ensureBriefs, sectorConcurrency } from "@/lib/agents/article-brief";
 import { personalizeWhyItMatters } from "@/lib/agents/personalizer";
 import type { TokenUsage } from "@/lib/llm";
 
@@ -63,4 +63,11 @@ test("personalizing zero items makes no LLM call", { skip }, async () => {
   const r = await personalizeWhyItMatters({ roleTitle: "CTO", items: [] });
   assert.equal(r.lines.size, 0);
   assert.equal(r.usage.totalTokens, 0);
+});
+
+test("sector concurrency defaults to 6 and accepts only a positive integer override", () => {
+  assert.equal(sectorConcurrency({}), 6);
+  assert.equal(sectorConcurrency({ PIPELINE_SECTOR_CONCURRENCY: "1" }), 1);
+  assert.equal(sectorConcurrency({ PIPELINE_SECTOR_CONCURRENCY: "0" }), 6);
+  assert.equal(sectorConcurrency({ PIPELINE_SECTOR_CONCURRENCY: "lots" }), 6);
 });

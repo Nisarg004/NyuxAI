@@ -1,0 +1,517 @@
+{
+  "benchmark": "pipeline-wall-clock",
+  "environment": {
+    "measuredAt": "2026-11-03T07:56:43.104Z",
+    "gitCommit": "f7b801795b6ea5a7391efa7063f3e7bc63e686a2",
+    "gitDirty": true,
+    "modelFast": "gpt-5.6-luna",
+    "modelWriter": "gpt-5.6-terra",
+    "modelEmbedding": "text-embedding-3-small",
+    "node": "v26.8.1",
+    "database": "local Postgres, fresh ingest of live RSS feeds"
+  },
+  "conditions": {
+    "n": 10,
+    "profile": {
+      "name": "Bench Reader",
+      "roleTitle": "Product manager at an Indian fintech startup",
+      "sectors": [
+        "Technology",
+        "Finance",
+        "Business"
+      ],
+      "keywords": [
+        "payments",
+        "AI",
+        "RBI"
+      ]
+    },
+    "briefCache": "cleared before every measured run",
+    "order": "ABBA interleaved",
+    "note": "writer and editor durationMs share one per-sector span in the stage log, and stage totals sum overlapping sectors."
+  },
+  "summary": {
+    "parallel": {
+      "totalMs": {
+        "n": 0,
+        "min": null,
+        "p50": null,
+        "p95": null,
+        "max": null,
+        "mean": null
+      },
+      "excludedRuns": 10,
+      "stageDurationsMs": {},
+      "items": {
+        "n": 0,
+        "min": null,
+        "p50": null,
+        "p95": null,
+        "max": null,
+        "mean": null
+      }
+    },
+    "sequential": {
+      "totalMs": {
+        "n": 0,
+        "min": null,
+        "p50": null,
+        "p95": null,
+        "max": null,
+        "mean": null
+      },
+      "excludedRuns": 10,
+      "stageDurationsMs": {},
+      "items": {
+        "n": 0,
+        "min": null,
+        "p50": null,
+        "p95": null,
+        "max": null,
+        "mean": null
+      }
+    }
+  },
+  "runs": [
+    {
+      "strategy": "parallel",
+      "success": false,
+      "error": "Curator failed: Connection error.",
+      "totalMs": 21,
+      "stageDurationsMs": {
+        "curator": 19
+      },
+      "stageTokens": {
+        "curator": {
+          "promptTokens": 0,
+          "totalTokens": 0
+        }
+      },
+      "selected": null,
+      "researchDeep": null,
+      "researchShallow": null,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ]
+    },
+    {
+      "strategy": "sequential",
+      "success": false,
+      "error": "Curator failed: Connection error.",
+      "totalMs": 22,
+      "stageDurationsMs": {
+        "curator": 20
+      },
+      "stageTokens": {
+        "curator": {
+          "promptTokens": 0,
+          "totalTokens": 0
+        }
+      },
+      "selected": null,
+      "researchDeep": null,
+      "researchShallow": null,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ]
+    },
+    {
+      "strategy": "sequential",
+      "success": false,
+      "error": "Curator failed: Connection error.",
+      "totalMs": 20,
+      "stageDurationsMs": {
+        "curator": 19
+      },
+      "stageTokens": {
+        "curator": {
+          "promptTokens": 0,
+          "totalTokens": 0
+        }
+      },
+      "selected": null,
+      "researchDeep": null,
+      "researchShallow": null,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ]
+    },
+    {
+      "strategy": "parallel",
+      "success": false,
+      "error": "Curator failed: Connection error.",
+      "totalMs": 22,
+      "stageDurationsMs": {
+        "curator": 21
+      },
+      "stageTokens": {
+        "curator": {
+          "promptTokens": 0,
+          "totalTokens": 0
+        }
+      },
+      "selected": null,
+      "researchDeep": null,
+      "researchShallow": null,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ]
+    },
+    {
+      "strategy": "parallel",
+      "success": false,
+      "error": "Curator failed: Connection error.",
+      "totalMs": 18,
+      "stageDurationsMs": {
+        "curator": 17
+      },
+      "stageTokens": {
+        "curator": {
+          "promptTokens": 0,
+          "totalTokens": 0
+        }
+      },
+      "selected": null,
+      "researchDeep": null,
+      "researchShallow": null,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ]
+    },
+    {
+      "strategy": "sequential",
+      "success": false,
+      "error": "Curator failed: Connection error.",
+      "totalMs": 17,
+      "stageDurationsMs": {
+        "curator": 17
+      },
+      "stageTokens": {
+        "curator": {
+          "promptTokens": 0,
+          "totalTokens": 0
+        }
+      },
+      "selected": null,
+      "researchDeep": null,
+      "researchShallow": null,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ]
+    },
+    {
+      "strategy": "sequential",
+      "success": false,
+      "error": "Curator failed: Connection error.",
+      "totalMs": 19,
+      "stageDurationsMs": {
+        "curator": 18
+      },
+      "stageTokens": {
+        "curator": {
+          "promptTokens": 0,
+          "totalTokens": 0
+        }
+      },
+      "selected": null,
+      "researchDeep": null,
+      "researchShallow": null,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ]
+    },
+    {
+      "strategy": "parallel",
+      "success": false,
+      "error": "Curator failed: Connection error.",
+      "totalMs": 19,
+      "stageDurationsMs": {
+        "curator": 18
+      },
+      "stageTokens": {
+        "curator": {
+          "promptTokens": 0,
+          "totalTokens": 0
+        }
+      },
+      "selected": null,
+      "researchDeep": null,
+      "researchShallow": null,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ]
+    },
+    {
+      "strategy": "parallel",
+      "success": false,
+      "error": "Curator failed: Connection error.",
+      "totalMs": 17,
+      "stageDurationsMs": {
+        "curator": 16
+      },
+      "stageTokens": {
+        "curator": {
+          "promptTokens": 0,
+          "totalTokens": 0
+        }
+      },
+      "selected": null,
+      "researchDeep": null,
+      "researchShallow": null,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ]
+    },
+    {
+      "strategy": "sequential",
+      "success": false,
+      "error": "Curator failed: Connection error.",
+      "totalMs": 19,
+      "stageDurationsMs": {
+        "curator": 18
+      },
+      "stageTokens": {
+        "curator": {
+          "promptTokens": 0,
+          "totalTokens": 0
+        }
+      },
+      "selected": null,
+      "researchDeep": null,
+      "researchShallow": null,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ]
+    },
+    {
+      "strategy": "sequential",
+      "success": false,
+      "error": "Curator failed: Connection error.",
+      "totalMs": 19,
+      "stageDurationsMs": {
+        "curator": 18
+      },
+      "stageTokens": {
+        "curator": {
+          "promptTokens": 0,
+          "totalTokens": 0
+        }
+      },
+      "selected": null,
+      "researchDeep": null,
+      "researchShallow": null,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ]
+    },
+    {
+      "strategy": "parallel",
+      "success": false,
+      "error": "Curator failed: Connection error.",
+      "totalMs": 17,
+      "stageDurationsMs": {
+        "curator": 16
+      },
+      "stageTokens": {
+        "curator": {
+          "promptTokens": 0,
+          "totalTokens": 0
+        }
+      },
+      "selected": null,
+      "researchDeep": null,
+      "researchShallow": null,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ]
+    },
+    {
+      "strategy": "parallel",
+      "success": false,
+      "error": "Curator failed: Connection error.",
+      "totalMs": 18,
+      "stageDurationsMs": {
+        "curator": 17
+      },
+      "stageTokens": {
+        "curator": {
+          "promptTokens": 0,
+          "totalTokens": 0
+        }
+      },
+      "selected": null,
+      "researchDeep": null,
+      "researchShallow": null,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ]
+    },
+    {
+      "strategy": "sequential",
+      "success": false,
+      "error": "Curator failed: Connection error.",
+      "totalMs": 19,
+      "stageDurationsMs": {
+        "curator": 18
+      },
+      "stageTokens": {
+        "curator": {
+          "promptTokens": 0,
+          "totalTokens": 0
+        }
+      },
+      "selected": null,
+      "researchDeep": null,
+      "researchShallow": null,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ]
+    },
+    {
+      "strategy": "sequential",
+      "success": false,
+      "error": "Curator failed: Connection error.",
+      "totalMs": 17,
+      "stageDurationsMs": {
+        "curator": 16
+      },
+      "stageTokens": {
+        "curator": {
+          "promptTokens": 0,
+          "totalTokens": 0
+        }
+      },
+      "selected": null,
+      "researchDeep": null,
+      "researchShallow": null,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ]
+    },
+    {
+      "strategy": "parallel",
+      "success": false,
+      "error": "Curator failed: Connection error.",
+      "totalMs": 18,
+      "stageDurationsMs": {
+        "curator": 17
+      },
+      "stageTokens": {
+        "curator": {
+          "promptTokens": 0,
+          "totalTokens": 0
+        }
+      },
+      "selected": null,
+      "researchDeep": null,
+      "researchShallow": null,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ]
+    },
+    {
+      "strategy": "parallel",
+      "success": false,
+      "error": "Curator failed: Connection error.",
+      "totalMs": 18,
+      "stageDurationsMs": {
+        "curator": 17
+      },
+      "stageTokens": {
+        "curator": {
+          "promptTokens": 0,
+          "totalTokens": 0
+        }
+      },
+      "selected": null,
+      "researchDeep": null,
+      "researchShallow": null,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ]
+    },
+    {
+      "strategy": "sequential",
+      "success": false,
+      "error": "Curator failed: Connection error.",
+      "totalMs": 17,
+      "stageDurationsMs": {
+        "curator": 16
+      },
+      "stageTokens": {
+        "curator": {
+          "promptTokens": 0,
+          "totalTokens": 0
+        }
+      },
+      "selected": null,
+      "researchDeep": null,
+      "researchShallow": null,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ]
+    },
+    {
+      "strategy": "sequential",
+      "success": false,
+      "error": "Curator failed: Connection error.",
+      "totalMs": 18,
+      "stageDurationsMs": {
+        "curator": 17
+      },
+      "stageTokens": {
+        "curator": {
+          "promptTokens": 0,
+          "totalTokens": 0
+        }
+      },
+      "selected": null,
+      "researchDeep": null,
+      "researchShallow": null,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ]
+    },
+    {
+      "strategy": "parallel",
+      "success": false,
+      "error": "Curator failed: Connection error.",
+      "totalMs": 18,
+      "stageDurationsMs": {
+        "curator": 16
+      },
+      "stageTokens": {
+        "curator": {
+          "promptTokens": 0,
+          "totalTokens": 0
+        }
+      },
+      "selected": null,
+      "researchDeep": null,
+      "researchShallow": null,
+      "items": 0,
+      "degradedStages": [
+        "curator"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2588 @@
+{
+  "benchmark": "curator-and-digest-tokens",
+  "environment": {
+    "measuredAt": "2026-11-03T05:38:08.978Z",
+    "gitCommit": "f7b801795b6ea5a7391efa7063f3e7bc63e686a2",
+    "gitDirty": true,
+    "modelFast": "gpt-5.6-luna",
+    "modelWriter": "gpt-5.6-terra",
+    "modelEmbedding": "text-embedding-3-small",
+    "node": "v26.8.1",
+    "database": "local Postgres, fresh ingest of live RSS feeds"
+  },
+  "conditions": {
+    "n": 10,
+    "digestN": 10,
+    "profile": {
+      "name": "Bench Reader",
+      "roleTitle": "Product manager at an Indian fintech startup",
+      "sectors": [
+        "Technology",
+        "Finance",
+        "Business"
+      ],
+      "keywords": [
+        "payments",
+        "AI",
+        "RBI"
+      ]
+    },
+    "perSectorPicks": 7
+  },
+  "summary": {
+    "curator": {
+      "legacy": {
+        "describe": "newest 150, duplicates included, whole excerpts, old prompt",
+        "candidates": 150,
+        "candidatesPerSector": {
+          "Technology": 43,
+          "Finance": 29,
+          "Business": 78
+        },
+        "promptTokens": {
+          "n": 10,
+          "min": 32067,
+          "p50": 32067,
+          "p95": 32067,
+          "max": 32067,
+          "mean": 32067
+        },
+        "totalTokens": {
+          "n": 10,
+          "min": 33425,
+          "p50": 33652,
+          "p95": 34168,
+          "max": 34168,
+          "mean": 33739.7
+        },
+        "failures": 0
+      },
+      "legacy_excerpt240": {
+        "describe": "same pool as legacy, excerpts cut to 240 chars",
+        "candidates": 150,
+        "candidatesPerSector": {
+          "Technology": 43,
+          "Finance": 29,
+          "Business": 78
+        },
+        "promptTokens": {
+          "n": 2,
+          "min": 16567,
+          "p50": 16567,
+          "p95": 16567,
+          "max": 16567,
+          "mean": 16567
+        },
+        "totalTokens": {
+          "n": 2,
+          "min": 17896,
+          "p50": 17896,
+          "p95": 18135,
+          "max": 18135,
+          "mean": 18015.5
+        },
+        "failures": 0
+      },
+      "dedup_only": {
+        "describe": "one per story, up to 150 (no reader ranking), whole excerpts",
+        "candidates": 150,
+        "candidatesPerSector": {
+          "Technology": 41,
+          "Finance": 30,
+          "Business": 79
+        },
+        "promptTokens": {
+          "n": 2,
+          "min": 33615,
+          "p50": 33615,
+          "p95": 33615,
+          "max": 33615,
+          "mean": 33615
+        },
+        "totalTokens": {
+          "n": 2,
+          "min": 35294,
+          "p50": 35294,
+          "p95": 35448,
+          "max": 35448,
+          "mean": 35371
+        },
+        "failures": 0
+      },
+      "dedup_ranked_whole_excerpts": {
+        "describe": "current pool (dedup + embedding rank, 16/sector), whole excerpts",
+        "candidates": 48,
+        "candidatesPerSector": {
+          "Technology": 16,
+          "Finance": 16,
+          "Business": 16
+        },
+        "promptTokens": {
+          "n": 2,
+          "min": 6475,
+          "p50": 6475,
+          "p95": 6475,
+          "max": 6475,
+          "mean": 6475
+        },
+        "totalTokens": {
+          "n": 2,
+          "min": 7939,
+          "p50": 7939,
+          "p95": 7985,
+          "max": 7985,
+          "mean": 7962
+        },
+        "failures": 0
+      },
+      "current": {
+        "describe": "current pool (dedup + embedding rank, 16/sector), excerpts cut to 240",
+        "candidates": 48,
+        "candidatesPerSector": {
+          "Technology": 16,
+          "Finance": 16,
+          "Business": 16
+        },
+        "promptTokens": {
+          "n": 10,
+          "min": 6097,
+          "p50": 6097,
+          "p95": 6097,
+          "max": 6097,
+          "mean": 6097
+        },
+        "totalTokens": {
+          "n": 10,
+          "min": 7234,
+          "p50": 7408,
+          "p95": 7727,
+          "max": 7727,
+          "mean": 7456.7
+        },
+        "failures": 0
+      }
+    },
+    "overlap": {
+      "topK": 5,
+      "metric": "mean Jaccard of top-5-per-sector story sets over all run pairs",
+      "legacyVsCurrent": {
+        "n": 100,
+        "min": 0.071,
+        "p50": 0.111,
+        "p95": 0.154,
+        "max": 0.154,
+        "mean": 0.11
+      },
+      "legacyVsLegacy_noiseFloor": {
+        "n": 45,
+        "min": 0.364,
+        "p50": 0.5,
+        "p95": 0.765,
+        "max": 0.765,
+        "mean": 0.54
+      },
+      "currentVsCurrent_noiseFloor": {
+        "n": 45,
+        "min": 0.579,
+        "p50": 0.765,
+        "p95": 1,
+        "max": 1,
+        "mean": 0.81
+      },
+      "shareOfLegacyTopStoriesPresentInCurrentPool": 0.393
+    },
+    "digest": {
+      "legacy": {
+        "allRuns": {
+          "n": 1,
+          "min": 40354,
+          "p50": 40354,
+          "p95": 40354,
+          "max": 40354,
+          "mean": 40354
+        },
+        "fullyCachedRuns": {
+          "n": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "excludingBriefWork": {
+          "n": 1,
+          "min": 38907,
+          "p50": 38907,
+          "p95": 38907,
+          "max": 38907,
+          "mean": 38907
+        },
+        "wallMs": {
+          "n": 1,
+          "min": 57013,
+          "p50": 57013,
+          "p95": 57013,
+          "max": 57013,
+          "mean": 57013
+        }
+      },
+      "current": {
+        "allRuns": {
+          "n": 2,
+          "min": 7568,
+          "p50": 7568,
+          "p95": 13930,
+          "max": 13930,
+          "mean": 10749
+        },
+        "fullyCachedRuns": {
+          "n": 2,
+          "min": 7568,
+          "p50": 7568,
+          "p95": 13930,
+          "max": 13930,
+          "mean": 10749
+        },
+        "excludingBriefWork": {
+          "n": 2,
+          "min": 7568,
+          "p50": 7568,
+          "p95": 13930,
+          "max": 13930,
+          "mean": 10749
+        },
+        "wallMs": {
+          "n": 2,
+          "min": 35008,
+          "p50": 35008,
+          "p95": 2623042,
+          "max": 2623042,
+          "mean": 1329025
+        }
+      }
+    },
+    "pool": {
+      "rawCount": 464,
+      "storyCount": 429,
+      "prefiltered": true
+    }
+  },
+  "digestRuns": [
+    {
+      "pool": "legacy",
+      "totalTokens": 40354,
+      "curatorPrompt": 32067,
+      "briefTokens": 1447,
+      "items": 12,
+      "wallMs": 57013,
+      "success": true
+    },
+    {
+      "pool": "current",
+      "totalTokens": 13930,
+      "curatorPrompt": 6097,
+      "briefTokens": 0,
+      "items": 13,
+      "wallMs": 35008,
+      "success": true
+    },
+    {
+      "pool": "current",
+      "totalTokens": 7568,
+      "curatorPrompt": 6097,
+      "briefTokens": 0,
+      "items": 11,
+      "wallMs": 2623042,
+      "success": true
+    },
+    {
+      "pool": "legacy",
+      "totalTokens": 0,
+      "curatorPrompt": 0,
+      "briefTokens": 0,
+      "items": 0,
+      "wallMs": 16,
+      "success": false
+    },
+    {
+      "pool": "legacy",
+      "totalTokens": 0,
+      "curatorPrompt": 0,
+      "briefTokens": 0,
+      "items": 0,
+      "wallMs": 11,
+      "success": false
+    },
+    {
+      "pool": "current",
+      "totalTokens": 0,
+      "curatorPrompt": 0,
+      "briefTokens": 0,
+      "items": 0,
+      "wallMs": 32,
+      "success": false
+    },
+    {
+      "pool": "current",
+      "totalTokens": 0,
+      "curatorPrompt": 0,
+      "briefTokens": 0,
+      "items": 0,
+      "wallMs": 24,
+      "success": false
+    },
+    {
+      "pool": "legacy",
+      "totalTokens": 0,
+      "curatorPrompt": 0,
+      "briefTokens": 0,
+      "items": 0,
+      "wallMs": 7,
+      "success": false
+    },
+    {
+      "pool": "legacy",
+      "totalTokens": 0,
+      "curatorPrompt": 0,
+      "briefTokens": 0,
+      "items": 0,
+      "wallMs": 6,
+      "success": false
+    },
+    {
+      "pool": "current",
+      "totalTokens": 0,
+      "curatorPrompt": 0,
+      "briefTokens": 0,
+      "items": 0,
+      "wallMs": 22,
+      "success": false
+    },
+    {
+      "pool": "current",
+      "totalTokens": 0,
+      "curatorPrompt": 0,
+      "briefTokens": 0,
+      "items": 0,
+      "wallMs": 20,
+      "success": false
+    },
+    {
+      "pool": "legacy",
+      "totalTokens": 0,
+      "curatorPrompt": 0,
+      "briefTokens": 0,
+      "items": 0,
+      "wallMs": 6,
+      "success": false
+    },
+    {
+      "pool": "legacy",
+      "totalTokens": 0,
+      "curatorPrompt": 0,
+      "briefTokens": 0,
+      "items": 0,
+      "wallMs": 7,
+      "success": false
+    },
+    {
+      "pool": "current",
+      "totalTokens": 0,
+      "curatorPrompt": 0,
+      "briefTokens": 0,
+      "items": 0,
+      "wallMs": 20,
+      "success": false
+    },
+    {
+      "pool": "current",
+      "totalTokens": 0,
+      "curatorPrompt": 0,
+      "briefTokens": 0,
+      "items": 0,
+      "wallMs": 20,
+      "success": false
+    },
+    {
+      "pool": "legacy",
+      "totalTokens": 0,
+      "curatorPrompt": 0,
+      "briefTokens": 0,
+      "items": 0,
+      "wallMs": 5,
+      "success": false
+    },
+    {
+      "pool": "legacy",
+      "totalTokens": 0,
+      "curatorPrompt": 0,
+      "briefTokens": 0,
+      "items": 0,
+      "wallMs": 4,
+      "success": false
+    },
+    {
+      "pool": "current",
+      "totalTokens": 0,
+      "curatorPrompt": 0,
+      "briefTokens": 0,
+      "items": 0,
+      "wallMs": 16,
+      "success": false
+    },
+    {
+      "pool": "current",
+      "totalTokens": 0,
+      "curatorPrompt": 0,
+      "briefTokens": 0,
+      "items": 0,
+      "wallMs": 20,
+      "success": false
+    },
+    {
+      "pool": "legacy",
+      "totalTokens": 0,
+      "curatorPrompt": 0,
+      "briefTokens": 0,
+      "items": 0,
+      "wallMs": 5,
+      "success": false
+    }
+  ],
+  "picks": {
+    "legacy": [
+      [
+        {
+          "articleId": "c4a41e59-1299-45cb-b4b2-942adf7fd9f2",
+          "sector": "Technology",
+          "score": 86
+        },
+        {
+          "articleId": "f865861a-9cfb-4315-88c7-73baa9a5762c",
+          "sector": "Technology",
+          "score": 80
+        },
+        {
+          "articleId": "9ecae0a1-7bb2-4cf0-a6a6-3a198119bf7c",
+          "sector": "Technology",
+          "score": 77
+        },
+        {
+          "articleId": "df9b31ac-71c7-4a8e-877f-892a702d1a96",
+          "sector": "Technology",
+          "score": 74
+        },
+        {
+          "articleId": "4153513a-4310-4f8b-98d7-058cfc198bd0",
+          "sector": "Technology",
+          "score": 71
+        },
+        {
+          "articleId": "66bf3a68-872f-46dc-b258-ca6faaaaf54a",
+          "sector": "Technology",
+          "score": 68
+        },
+        {
+          "articleId": "c0dd8470-0d38-45dd-b20a-d3d35a0e7023",
+          "sector": "Technology",
+          "score": 64
+        },
+        {
+          "articleId": "29f9fca1-5d06-4100-8a5d-aa924ec08537",
+          "sector": "Finance",
+          "score": 72
+        },
+        {
+          "articleId": "09746b94-8810-4495-ab0c-f824ab81542f",
+          "sector": "Finance",
+          "score": 69
+        },
+        {
+          "articleId": "62abfb9e-bb56-4cd1-b510-30477c571f53",
+          "sector": "Finance",
+          "score": 61
+        },
+        {
+          "articleId": "f69c3f6b-2577-41e3-8f62-93606b4d8328",
+          "sector": "Finance",
+          "score": 59
+        },
+        {
+          "articleId": "9664bb35-01bb-43ce-92f3-089414473ae9",
+          "sector": "Finance",
+          "score": 55
+        },
+        {
+          "articleId": "319b01dc-4e5d-4db7-baec-38807920a43e",
+          "sector": "Finance",
+          "score": 52
+        },
+        {
+          "articleId": "d454ed9c-6f6a-4e8a-afc4-fbb86f8278cc",
+          "sector": "Finance",
+          "score": 48
+        },
+        {
+          "articleId": "f0fa0df3-8ba7-46c5-aeb1-62f71b1df0a4",
+          "sector": "Business",
+          "score": 78
+        },
+        {
+          "articleId": "0d604785-b875-4750-8cbf-ab7cfdc7e217",
+          "sector": "Business",
+          "score": 77
+        },
+        {
+          "articleId": "20fd81d0-4a59-4420-b4d1-0e80a27ca7a7",
+          "sector": "Business",
+          "score": 75
+        },
+        {
+          "articleId": "bd2d11dc-cc65-406f-b935-19a517de4eb1",
+          "sector": "Business",
+          "score": 73
+        },
+        {
+          "articleId": "80b98959-23c4-452c-b32f-8a42a1f0bcad",
+          "sector": "Business",
+          "score": 67
+        },
+        {
+          "articleId": "3cb0dc12-0b66-4e62-aa2c-8c5af3ef5571",
+          "sector": "Business",
+          "score": 63
+        },
+        {
+          "articleId": "d1294092-dc1b-40a0-bf9f-e0f53646cdd8",
+          "sector": "Business",
+          "score": 60
+        }
+      ],
+      [
+        {
+          "articleId": "c4a41e59-1299-45cb-b4b2-942adf7fd9f2",
+          "sector": "Technology",
+          "score": 88
+        },
+        {
+          "articleId": "9ecae0a1-7bb2-4cf0-a6a6-3a198119bf7c",
+          "sector": "Technology",
+          "score": 84
+        },
+        {
+          "articleId": "f865861a-9cfb-4315-88c7-73baa9a5762c",
+          "sector": "Technology",
+          "score": 81
+        },
+        {
+          "articleId": "df9b31ac-71c7-4a8e-877f-892a702d1a96",
+          "sector": "Technology",
+          "score": 78
+        },
+        {
+          "articleId": "3c71d4e0-4d8c-4c31-ab93-62294d45bce5",
+          "sector": "Technology",
+          "score": 75
+        },
+        {
+          "articleId": "1d8d5015-c65e-478a-a985-5807b1e1a98a",
+          "sector": "Technology",
+          "score": 72
+        },
+        {
+          "articleId": "6afc33a8-2765-4b60-9548-21a6efc6ca72",
+          "sector": "Technology",
+          "score": 70
+        },
+        {
+          "articleId": "29f9fca1-5d06-4100-8a5d-aa924ec08537",
+          "sector": "Finance",
+          "score": 82
+        },
+        {
+          "articleId": "50299e4a-fa4a-4d25-94bc-63e9d3f6ceaf",
+          "sector": "Finance",
+          "score": 72
+        },
+        {
+          "articleId": "35d8fb36-7706-4563-80b6-533f09bac118",
+          "sector": "Finance",
+          "score": 71
+        },
+        {
+          "articleId": "6f6bb6ab-34a4-4f83-9e72-2cb159ab7e68",
+          "sector": "Finance",
+          "score": 69
+        },
+        {
+          "articleId": "319b01dc-4e5d-4db7-baec-38807920a43e",
+          "sector": "Finance",
+          "score": 66
+        },
+        {
+          "articleId": "9664bb35-01bb-43ce-92f3-089414473ae9",
+          "sector": "Finance",
+          "score": 63
+        },
+        {
+          "articleId": "f69c3f6b-2577-41e3-8f62-93606b4d8328",
+          "sector": "Finance",
+          "score": 59
+        },
+        {
+          "articleId": "0d604785-b875-4750-8cbf-ab7cfdc7e217",
+          "sector": "Business",
+          "score": 93
+        },
+        {
+          "articleId": "bd2d11dc-cc65-406f-b935-19a517de4eb1",
+          "sector": "Business",
+          "score": 88
+        },
+        {
+          "articleId": "20fd81d0-4a59-4420-b4d1-0e80a27ca7a7",
+          "sector": "Business",
+          "score": 84
+        },
+        {
+          "articleId": "09746b94-8810-4495-ab0c-f824ab81542f",
+          "sector": "Business",
+          "score": 81
+        },
+        {
+          "articleId": "41793050-b77c-48f1-ae26-6e5d8c975a5d",
+          "sector": "Business",
+          "score": 79
+        },
+        {
+          "articleId": "06cb3d3a-9ef5-491b-9d33-8100f30af930",
+          "sector": "Business",
+          "score": 74
+        },
+        {
+          "articleId": "80b98959-23c4-452c-b32f-8a42a1f0bcad",
+          "sector": "Business",
+          "score": 68
+        }
+      ],
+      [
+        {
+          "articleId": "c4a41e59-1299-45cb-b4b2-942adf7fd9f2",
+          "sector": "Technology",
+          "score": 88
+        },
+        {
+          "articleId": "f865861a-9cfb-4315-88c7-73baa9a5762c",
+          "sector": "Technology",
+          "score": 84
+        },
+        {
+          "articleId": "df9b31ac-71c7-4a8e-877f-892a702d1a96",
+          "sector": "Technology",
+          "score": 78
+        },
+        {
+          "articleId": "9ecae0a1-7bb2-4cf0-a6a6-3a198119bf7c",
+          "sector": "Technology",
+          "score": 76
+        },
+        {
+          "articleId": "3c71d4e0-4d8c-4c31-ab93-62294d45bce5",
+          "sector": "Technology",
+          "score": 74
+        },
+        {
+          "articleId": "1d8d5015-c65e-478a-a985-5807b1e1a98a",
+          "sector": "Technology",
+          "score": 70
+        },
+        {
+          "articleId": "4153513a-4310-4f8b-98d7-058cfc198bd0",
+          "sector": "Technology",
+          "score": 63
+        },
+        {
+          "articleId": "29f9fca1-5d06-4100-8a5d-aa924ec08537",
+          "sector": "Finance",
+          "score": 82
+        },
+        {
+          "articleId": "35d8fb36-7706-4563-80b6-533f09bac118",
+          "sector": "Finance",
+          "score": 68
+        },
+        {
+          "articleId": "8613b5f8-c952-4a9f-a9a7-1015440d6819",
+          "sector": "Finance",
+          "score": 62
+        },
+        {
+          "articleId": "f69c3f6b-2577-41e3-8f62-93606b4d8328",
+          "sector": "Finance",
+          "score": 60
+        },
+        {
+          "articleId": "6f6bb6ab-34a4-4f83-9e72-2cb159ab7e68",
+          "sector": "Finance",
+          "score": 58
+        },
+        {
+          "articleId": "9664bb35-01bb-43ce-92f3-089414473ae9",
+          "sector": "Finance",
+          "score": 48
+        },
+        {
+          "articleId": "319b01dc-4e5d-4db7-baec-38807920a43e",
+          "sector": "Finance",
+          "score": 46
+        },
+        {
+          "articleId": "20fd81d0-4a59-4420-b4d1-0e80a27ca7a7",
+          "sector": "Business",
+          "score": 86
+        },
+        {
+          "articleId": "bd2d11dc-cc65-406f-b935-19a517de4eb1",
+          "sector": "Business",
+          "score": 82
+        },
+        {
+          "articleId": "c55112cc-9d9c-46ac-829f-5efdca2a8d42",
+          "sector": "Business",
+          "score": 80
+        },
+        {
+          "articleId": "09746b94-8810-4495-ab0c-f824ab81542f",
+          "sector": "Business",
+          "score": 79
+        },
+        {
+          "articleId": "3cb0dc12-0b66-4e62-aa2c-8c5af3ef5571",
+          "sector": "Business",
+          "score": 76
+        },
+        {
+          "articleId": "f0fa0df3-8ba7-46c5-aeb1-62f71b1df0a4",
+          "sector": "Business",
+          "score": 74
+        },
+        {
+          "articleId": "d1294092-dc1b-40a0-bf9f-e0f53646cdd8",
+          "sector": "Business",
+          "score": 72
+        }
+      ],
+      [
+        {
+          "articleId": "c4a41e59-1299-45cb-b4b2-942adf7fd9f2",
+          "sector": "Technology",
+          "score": 91
+        },
+        {
+          "articleId": "f865861a-9cfb-4315-88c7-73baa9a5762c",
+          "sector": "Technology",
+          "score": 88
+        },
+        {
+          "articleId": "9ecae0a1-7bb2-4cf0-a6a6-3a198119bf7c",
+          "sector": "Technology",
+          "score": 83
+        },
+        {
+          "articleId": "df9b31ac-71c7-4a8e-877f-892a702d1a96",
+          "sector": "Technology",
+          "score": 80
+        },
+        {
+          "articleId": "c0dd8470-0d38-45dd-b20a-d3d35a0e7023",
+          "sector": "Technology",
+          "score": 76
+        },
+        {
+          "articleId": "3c71d4e0-4d8c-4c31-ab93-62294d45bce5",
+          "sector": "Technology",
+          "score": 74
+        },
+        {
+          "articleId": "66bf3a68-872f-46dc-b258-ca6faaaaf54a",
+          "sector": "Technology",
+          "score": 70
+        },
+        {
+          "articleId": "29f9fca1-5d06-4100-8a5d-aa924ec08537",
+          "sector": "Finance",
+          "score": 86
+        },
+        {
+          "articleId": "9664bb35-01bb-43ce-92f3-089414473ae9",
+          "sector": "Finance",
+          "score": 78
+        },
+        {
+          "articleId": "319b01dc-4e5d-4db7-baec-38807920a43e",
+          "sector": "Finance",
+          "score": 76
+        },
+        {
+          "articleId": "6f6bb6ab-34a4-4f83-9e72-2cb159ab7e68",
+          "sector": "Finance",
+          "score": 73
+        },
+        {
+          "articleId": "35d8fb36-7706-4563-80b6-533f09bac118",
+          "sector": "Finance",
+          "score": 71
+        },
+        {
+          "articleId": "41a63f61-64b0-4d05-b0aa-2ba778dd3e10",
+          "sector": "Finance",
+          "score": 68
+        },
+        {
+          "articleId": "09746b94-8810-4495-ab0c-f824ab81542f",
+          "sector": "Business",
+          "score": 93
+        },
+        {
+          "articleId": "0d604785-b875-4750-8cbf-ab7cfdc7e217",
+          "sector": "Business",
+          "score": 92
+        },
+        {
+          "articleId": "bd2d11dc-cc65-406f-b935-19a517de4eb1",
+          "sector": "Business",
+          "score": 89
+        },
+        {
+          "articleId": "20fd81d0-4a59-4420-b4d1-0e80a27ca7a7",
+          "sector": "Business",
+          "score": 85
+        },
+        {
+          "articleId": "d1294092-dc1b-40a0-bf9f-e0f53646cdd8",
+          "sector": "Business",
+          "score": 82
+        },
+        {
+          "articleId": "3cb0dc12-0b66-4e62-aa2c-8c5af3ef5571",
+          "sector": "Business",
+          "score": 78
+        },
+        {
+          "articleId": "06cb3d3a-9ef5-491b-9d33-8100f30af930",
+          "sector": "Business",
+          "score": 76
+        }
+      ],
+      [
+        {
+          "articleId": "c4a41e59-1299-45cb-b4b2-942adf7fd9f2",
+          "sector": "Technology",
+          "score": 91
+        },
+        {
+          "articleId": "f865861a-9cfb-4315-88c7-73baa9a5762c",
+          "sector": "Technology",
+          "score": 87
+        },
+        {
+          "articleId": "9ecae0a1-7bb2-4cf0-a6a6-3a198119bf7c",
+          "sector": "Technology",
+          "score": 83
+        },
+        {
+          "articleId": "df9b31ac-71c7-4a8e-877f-892a702d1a96",
+          "sector": "Technology",
+          "score": 78
+        },
+        {
+          "articleId": "3c71d4e0-4d8c-4c31-ab93-62294d45bce5",
+          "sector": "Technology",
+          "score": 75
+        },
+        {
+          "articleId": "1d8d5015-c65e-478a-a985-5807b1e1a98a",
+          "sector": "Technology",
+          "score": 72
+        },
+        {
+          "articleId": "6afc33a8-2765-4b60-9548-21a6efc6ca72",
+          "sector": "Technology",
+          "score": 68
+        },
+        {
+          "articleId": "14bd8e83-1d2c-492c-82ff-5e3fa89c4540",
+          "sector": "Finance",
+          "score": 82
+        },
+        {
+          "articleId": "35d8fb36-7706-4563-80b6-533f09bac118",
+          "sector": "Finance",
+          "score": 79
+        },
+        {
+          "articleId": "6f6bb6ab-34a4-4f83-9e72-2cb159ab7e68",
+          "sector": "Finance",
+          "score": 76
+        },
+        {
+          "articleId": "2c467743-d973-4934-81d7-c5b74f23735d",
+          "sector": "Finance",
+          "score": 73
+        },
+        {
+          "articleId": "c97c4892-422d-4295-8f66-4bebee3c277a",
+          "sector": "Finance",
+          "score": 67
+        },
+        {
+          "articleId": "29f9fca1-5d06-4100-8a5d-aa924ec08537",
+          "sector": "Finance",
+          "score": 65
+        },
+        {
+          "articleId": "319b01dc-4e5d-4db7-baec-38807920a43e",
+          "sector": "Finance",
+          "score": 61
+        },
+        {
+          "articleId": "0d604785-b875-4750-8cbf-ab7cfdc7e217",
+          "sector": "Business",
+          "score": 94
+        },
+        {
+          "articleId": "bd2d11dc-cc65-406f-b935-19a517de4eb1",
+          "sector": "Business",
+          "score": 89
+        },
+        {
+          "articleId": "20fd81d0-4a59-4420-b4d1-0e80a27ca7a7",
+          "sector": "Business",
+          "score": 84
+        },
+        {
+          "articleId": "09746b94-8810-4495-ab0c-f824ab81542f",
+          "sector": "Business",
+          "score": 80
+        },
+        {
+          "articleId": "80b98959-23c4-452c-b32f-8a42a1f0bcad",
+          "sector": "Business",
+          "score": 76
+        },
+        {
+          "articleId": "d1294092-dc1b-40a0-bf9f-e0f53646cdd8",
+          "sector": "Business",
+          "score": 74
+        },
+        {
+          "articleId": "3cb0dc12-0b66-4e62-aa2c-8c5af3ef5571",
+          "sector": "Business",
+          "score": 70
+        }
+      ],
+      [
+        {
+          "articleId": "c4a41e59-1299-45cb-b4b2-942adf7fd9f2",
+          "sector": "Technology",
+          "score": 92
+        },
+        {
+          "articleId": "f865861a-9cfb-4315-88c7-73baa9a5762c",
+          "sector": "Technology",
+          "score": 89
+        },
+        {
+          "articleId": "df9b31ac-71c7-4a8e-877f-892a702d1a96",
+          "sector": "Technology",
+          "score": 82
+        },
+        {
+          "articleId": "9ecae0a1-7bb2-4cf0-a6a6-3a198119bf7c",
+          "sector": "Technology",
+          "score": 80
+        },
+        {
+          "articleId": "3c71d4e0-4d8c-4c31-ab93-62294d45bce5",
+          "sector": "Technology",
+          "score": 75
+        },
+        {
+          "articleId": "1d8d5015-c65e-478a-a985-5807b1e1a98a",
+          "sector": "Technology",
+          "score": 72
+        },
+        {
+          "articleId": "4153513a-4310-4f8b-98d7-058cfc198bd0",
+          "sector": "Technology",
+          "score": 70
+        },
+        {
+          "articleId": "29f9fca1-5d06-4100-8a5d-aa924ec08537",
+          "sector": "Finance",
+          "score": 79
+        },
+        {
+          "articleId": "f69c3f6b-2577-41e3-8f62-93606b4d8328",
+          "sector": "Finance",
+          "score": 70
+        },
+        {
+          "articleId": "9664bb35-01bb-43ce-92f3-089414473ae9",
+          "sector": "Finance",
+          "score": 68
+        },
+        {
+          "articleId": "319b01dc-4e5d-4db7-baec-38807920a43e",
+          "sector": "Finance",
+          "score": 65
+        },
+        {
+          "articleId": "41a63f61-64b0-4d05-b0aa-2ba778dd3e10",
+          "sector": "Finance",
+          "score": 61
+        },
+        {
+          "articleId": "62abfb9e-bb56-4cd1-b510-30477c571f53",
+          "sector": "Finance",
+          "score": 59
+        },
+        {
+          "articleId": "14bd8e83-1d2c-492c-82ff-5e3fa89c4540",
+          "sector": "Finance",
+          "score": 57
+        },
+        {
+          "articleId": "c55112cc-9d9c-46ac-829f-5efdca2a8d42",
+          "sector": "Business",
+          "score": 88
+        },
+        {
+          "articleId": "bd2d11dc-cc65-406f-b935-19a517de4eb1",
+          "sector": "Business",
+          "score": 82
+        },
+        {
+          "articleId": "09746b94-8810-4495-ab0c-f824ab81542f",
+          "sector": "Business",
+          "score": 78
+        },
+        {
+          "articleId": "59703c30-179b-4961-a667-8a9dcb4cd3d6",
+          "sector": "Business",
+          "score": 75
+        },
+        {
+          "articleId": "80b98959-23c4-452c-b32f-8a42a1f0bcad",
+          "sector": "Business",
+          "score": 73
+        },
+        {
+          "articleId": "20fd81d0-4a59-4420-b4d1-0e80a27ca7a7",
+          "sector": "Business",
+          "score": 70
+        },
+        {
+          "articleId": "f0fa0df3-8ba7-46c5-aeb1-62f71b1df0a4",
+          "sector": "Business",
+          "score": 68
+        }
+      ],
+      [
+        {
+          "articleId": "c4a41e59-1299-45cb-b4b2-942adf7fd9f2",
+          "sector": "Technology",
+          "score": 88
+        },
+        {
+          "articleId": "f865861a-9cfb-4315-88c7-73baa9a5762c",
+          "sector": "Technology",
+          "score": 86
+        },
+        {
+          "articleId": "9ecae0a1-7bb2-4cf0-a6a6-3a198119bf7c",
+          "sector": "Technology",
+          "score": 82
+        },
+        {
+          "articleId": "df9b31ac-71c7-4a8e-877f-892a702d1a96",
+          "sector": "Technology",
+          "score": 79
+        },
+        {
+          "articleId": "3c71d4e0-4d8c-4c31-ab93-62294d45bce5",
+          "sector": "Technology",
+          "score": 77
+        },
+        {
+          "articleId": "1d8d5015-c65e-478a-a985-5807b1e1a98a",
+          "sector": "Technology",
+          "score": 75
+        },
+        {
+          "articleId": "4153513a-4310-4f8b-98d7-058cfc198bd0",
+          "sector": "Technology",
+          "score": 72
+        },
+        {
+          "articleId": "29f9fca1-5d06-4100-8a5d-aa924ec08537",
+          "sector": "Finance",
+          "score": 84
+        },
+        {
+          "articleId": "f69c3f6b-2577-41e3-8f62-93606b4d8328",
+          "sector": "Finance",
+          "score": 68
+        },
+        {
+          "articleId": "62abfb9e-bb56-4cd1-b510-30477c571f53",
+          "sector": "Finance",
+          "score": 64
+        },
+        {
+          "articleId": "9664bb35-01bb-43ce-92f3-089414473ae9",
+          "sector": "Finance",
+          "score": 61
+        },
+        {
+          "articleId": "319b01dc-4e5d-4db7-baec-38807920a43e",
+          "sector": "Finance",
+          "score": 58
+        },
+        {
+          "articleId": "2fc3a50d-20aa-4fba-a0c3-779466817c4a",
+          "sector": "Finance",
+          "score": 55
+        },
+        {
+          "articleId": "41a63f61-64b0-4d05-b0aa-2ba778dd3e10",
+          "sector": "Finance",
+          "score": 52
+        },
+        {
+          "articleId": "0d604785-b875-4750-8cbf-ab7cfdc7e217",
+          "sector": "Business",
+          "score": 91
+        },
+        {
+          "articleId": "20fd81d0-4a59-4420-b4d1-0e80a27ca7a7",
+          "sector": "Business",
+          "score": 87
+        },
+        {
+          "articleId": "bd2d11dc-cc65-406f-b935-19a517de4eb1",
+          "sector": "Business",
+          "score": 84
+        },
+        {
+          "articleId": "09746b94-8810-4495-ab0c-f824ab81542f",
+          "sector": "Business",
+          "score": 81
+        },
+        {
+          "articleId": "3cb0dc12-0b66-4e62-aa2c-8c5af3ef5571",
+          "sector": "Business",
+          "score": 77
+        },
+        {
+          "articleId": "d1294092-dc1b-40a0-bf9f-e0f53646cdd8",
+          "sector": "Business",
+          "score": 75
+        },
+        {
+          "articleId": "80b98959-23c4-452c-b32f-8a42a1f0bcad",
+          "sector": "Business",
+          "score": 71
+        }
+      ],
+      [
+        {
+          "articleId": "c4a41e59-1299-45cb-b4b2-942adf7fd9f2",
+          "sector": "Technology",
+          "score": 92
+        },
+        {
+          "articleId": "9ecae0a1-7bb2-4cf0-a6a6-3a198119bf7c",
+          "sector": "Technology",
+          "score": 88
+        },
+        {
+          "articleId": "f865861a-9cfb-4315-88c7-73baa9a5762c",
+          "sector": "Technology",
+          "score": 84
+        },
+        {
+          "articleId": "4153513a-4310-4f8b-98d7-058cfc198bd0",
+          "sector": "Technology",
+          "score": 80
+        },
+        {
+          "articleId": "3c71d4e0-4d8c-4c31-ab93-62294d45bce5",
+          "sector": "Technology",
+          "score": 78
+        },
+        {
+          "articleId": "c0dd8470-0d38-45dd-b20a-d3d35a0e7023",
+          "sector": "Technology",
+          "score": 73
+        },
+        {
+          "articleId": "0966d614-1e00-437d-9d63-2e6cc22b4dec",
+          "sector": "Technology",
+          "score": 68
+        },
+        {
+          "articleId": "29f9fca1-5d06-4100-8a5d-aa924ec08537",
+          "sector": "Finance",
+          "score": 87
+        },
+        {
+          "articleId": "6f6bb6ab-34a4-4f83-9e72-2cb159ab7e68",
+          "sector": "Finance",
+          "score": 75
+        },
+        {
+          "articleId": "319b01dc-4e5d-4db7-baec-38807920a43e",
+          "sector": "Finance",
+          "score": 72
+        },
+        {
+          "articleId": "35d8fb36-7706-4563-80b6-533f09bac118",
+          "sector": "Finance",
+          "score": 70
+        },
+        {
+          "articleId": "41a63f61-64b0-4d05-b0aa-2ba778dd3e10",
+          "sector": "Finance",
+          "score": 64
+        },
+        {
+          "articleId": "62abfb9e-bb56-4cd1-b510-30477c571f53",
+          "sector": "Finance",
+          "score": 60
+        },
+        {
+          "articleId": "f69c3f6b-2577-41e3-8f62-93606b4d8328",
+          "sector": "Finance",
+          "score": 57
+        },
+        {
+          "articleId": "0d604785-b875-4750-8cbf-ab7cfdc7e217",
+          "sector": "Business",
+          "score": 92
+        },
+        {
+          "articleId": "09746b94-8810-4495-ab0c-f824ab81542f",
+          "sector": "Business",
+          "score": 88
+        },
+        {
+          "articleId": "bd2d11dc-cc65-406f-b935-19a517de4eb1",
+          "sector": "Business",
+          "score": 85
+        },
+        {
+          "articleId": "20fd81d0-4a59-4420-b4d1-0e80a27ca7a7",
+          "sector": "Business",
+          "score": 82
+        },
+        {
+          "articleId": "3cb0dc12-0b66-4e62-aa2c-8c5af3ef5571",
+          "sector": "Business",
+          "score": 79
+        },
+        {
+          "articleId": "d1294092-dc1b-40a0-bf9f-e0f53646cdd8",
+          "sector": "Business",
+          "score": 77
+        },
+        {
+          "articleId": "80b98959-23c4-452c-b32f-8a42a1f0bcad",
+          "sector": "Business",
+          "score": 70
+        }
+      ],
+      [
+        {
+          "articleId": "c4a41e59-1299-45cb-b4b2-942adf7fd9f2",
+          "sector": "Technology",
+          "score": 93
+        },
+        {
+          "articleId": "f865861a-9cfb-4315-88c7-73baa9a5762c",
+          "sector": "Technology",
+          "score": 91
+        },
+        {
+          "articleId": "9ecae0a1-7bb2-4cf0-a6a6-3a198119bf7c",
+          "sector": "Technology",
+          "score": 88
+        },
+        {
+          "articleId": "df9b31ac-71c7-4a8e-877f-892a702d1a96",
+          "sector": "Technology",
+          "score": 85
+        },
+        {
+          "articleId": "3c71d4e0-4d8c-4c31-ab93-62294d45bce5",
+          "sector": "Technology",
+          "score": 83
+        },
+        {
+          "articleId": "0966d614-1e00-437d-9d63-2e6cc22b4dec",
+          "sector": "Technology",
+          "score": 80
+        },
+        {
+          "articleId": "c0dd8470-0d38-45dd-b20a-d3d35a0e7023",
+          "sector": "Technology",
+          "score": 77
+        },
+        {
+          "articleId": "29f9fca1-5d06-4100-8a5d-aa924ec08537",
+          "sector": "Finance",
+          "score": 88
+        },
+        {
+          "articleId": "f367e8ed-8087-41ee-adb7-b52f295fd536",
+          "sector": "Finance",
+          "score": 84
+        },
+        {
+          "articleId": "35d8fb36-7706-4563-80b6-533f09bac118",
+          "sector": "Finance",
+          "score": 82
+        },
+        {
+          "articleId": "6f6bb6ab-34a4-4f83-9e72-2cb159ab7e68",
+          "sector": "Finance",
+          "score": 79
+        },
+        {
+          "articleId": "319b01dc-4e5d-4db7-baec-38807920a43e",
+          "sector": "Finance",
+          "score": 75
+        },
+        {
+          "articleId": "f69c3f6b-2577-41e3-8f62-93606b4d8328",
+          "sector": "Finance",
+          "score": 73
+        },
+        {
+          "articleId": "aae5c248-5289-430e-8b21-a15929ba38f2",
+          "sector": "Finance",
+          "score": 70
+        },
+        {
+          "articleId": "09746b94-8810-4495-ab0c-f824ab81542f",
+          "sector": "Business",
+          "score": 92
+        },
+        {
+          "articleId": "0d604785-b875-4750-8cbf-ab7cfdc7e217",
+          "sector": "Business",
+          "score": 90
+        },
+        {
+          "articleId": "20fd81d0-4a59-4420-b4d1-0e80a27ca7a7",
+          "sector": "Business",
+          "score": 88
+        },
+        {
+          "articleId": "bd2d11dc-cc65-406f-b935-19a517de4eb1",
+          "sector": "Business",
+          "score": 86
+        },
+        {
+          "articleId": "d1294092-dc1b-40a0-bf9f-e0f53646cdd8",
+          "sector": "Business",
+          "score": 84
+        },
+        {
+          "articleId": "f0fa0df3-8ba7-46c5-aeb1-62f71b1df0a4",
+          "sector": "Business",
+          "score": 82
+        },
+        {
+          "articleId": "3cb0dc12-0b66-4e62-aa2c-8c5af3ef5571",
+          "sector": "Business",
+          "score": 79
+        }
+      ],
+      [
+        {
+          "articleId": "c4a41e59-1299-45cb-b4b2-942adf7fd9f2",
+          "sector": "Technology",
+          "score": 91
+        },
+        {
+          "articleId": "f865861a-9cfb-4315-88c7-73baa9a5762c",
+          "sector": "Technology",
+          "score": 88
+        },
+        {
+          "articleId": "9ecae0a1-7bb2-4cf0-a6a6-3a198119bf7c",
+          "sector": "Technology",
+          "score": 84
+        },
+        {
+          "articleId": "df9b31ac-71c7-4a8e-877f-892a702d1a96",
+          "sector": "Technology",
+          "score": 82
+        },
+        {
+          "articleId": "3c71d4e0-4d8c-4c31-ab93-62294d45bce5",
+          "sector": "Technology",
+          "score": 79
+        },
+        {
+          "articleId": "87ff3464-f16f-4441-ad39-8da56c174d01",
+          "sector": "Technology",
+          "score": 78
+        },
+        {
+          "articleId": "224f049d-3147-4480-a6ba-9399deb8c0f2",
+          "sector": "Technology",
+          "score": 74
+        },
+        {
+          "articleId": "29f9fca1-5d06-4100-8a5d-aa924ec08537",
+          "sector": "Finance",
+          "score": 84
+        },
+        {
+          "articleId": "35d8fb36-7706-4563-80b6-533f09bac118",
+          "sector": "Finance",
+          "score": 79
+        },
+        {
+          "articleId": "14bd8e83-1d2c-492c-82ff-5e3fa89c4540",
+          "sector": "Finance",
+          "score": 72
+        },
+        {
+          "articleId": "6f6bb6ab-34a4-4f83-9e72-2cb159ab7e68",
+          "sector": "Finance",
+          "score": 76
+        },
+        {
+          "articleId": "c97c4892-422d-4295-8f66-4bebee3c277a",
+          "sector": "Finance",
+          "score": 67
+        },
+        {
+          "articleId": "319b01dc-4e5d-4db7-baec-38807920a43e",
+          "sector": "Finance",
+          "score": 62
+        },
+        {
+          "articleId": "aae5c248-5289-430e-8b21-a15929ba38f2",
+          "sector": "Finance",
+          "score": 60
+        },
+        {
+          "articleId": "c55112cc-9d9c-46ac-829f-5efdca2a8d42",
+          "sector": "Business",
+          "score": 92
+        },
+        {
+          "articleId": "bd2d11dc-cc65-406f-b935-19a517de4eb1",
+          "sector": "Business",
+          "score": 90
+        },
+        {
+          "articleId": "20fd81d0-4a59-4420-b4d1-0e80a27ca7a7",
+          "sector": "Business",
+          "score": 87
+        },
+        {
+          "articleId": "09746b94-8810-4495-ab0c-f824ab81542f",
+          "sector": "Business",
+          "score": 83
+        },
+        {
+          "articleId": "80b98959-23c4-452c-b32f-8a42a1f0bcad",
+          "sector": "Business",
+          "score": 77
+        },
+        {
+          "articleId": "d1294092-dc1b-40a0-bf9f-e0f53646cdd8",
+          "sector": "Business",
+          "score": 75
+        },
+        {
+          "articleId": "3cb0dc12-0b66-4e62-aa2c-8c5af3ef5571",
+          "sector": "Business",
+          "score": 71
+        }
+      ]
+    ],
+    "current": [
+      [
+        {
+          "articleId": "47b758f7-3111-4524-8ed9-8133ba777505",
+          "sector": "Technology",
+          "score": 93
+        },
+        {
+          "articleId": "c4a41e59-1299-45cb-b4b2-942adf7fd9f2",
+          "sector": "Technology",
+          "score": 78
+        },
+        {
+          "articleId": "1ba3a3ff-debf-4164-8065-dc682fcb7027",
+          "sector": "Technology",
+          "score": 72
+        },
+        {
+          "articleId": "df9b31ac-71c7-4a8e-877f-892a702d1a96",
+          "sector": "Technology",
+          "score": 68
+        },
+        {
+          "articleId": "9ecae0a1-7bb2-4cf0-a6a6-3a198119bf7c",
+          "sector": "Technology",
+          "score": 65
+        },
+        {
+          "articleId": "f865861a-9cfb-4315-88c7-73baa9a5762c",
+          "sector": "Technology",
+          "score": 60
+        },
+        {
+          "articleId": "c2d17cd1-f074-4646-b692-3fc61f653532",
+          "sector": "Technology",
+          "score": 48
+        },
+        {
+          "articleId": "4ac4d59c-d387-45fe-8328-471124221eb0",
+          "sector": "Finance",
+          "score": 98
+        },
+        {
+          "articleId": "9962f905-6711-4c53-98ae-bd9fb15be5a1",
+          "sector": "Finance",
+          "score": 70
+        },
+        {
+          "articleId": "689ade33-8787-4d3d-b3d2-5490e4df187f",
+          "sector": "Finance",
+          "score": 55
+        },
+        {
+          "articleId": "9a22a80f-0977-405a-812e-c3b197e04439",
+          "sector": "Finance",
+          "score": 35
+        },
+        {
+          "articleId": "234c17b7-e3e2-4d9b-8706-536c3dd599e7",
+          "sector": "Finance",
+          "score": 32
+        },
+        {
+          "articleId": "5f26b9a2-dff7-4d8d-b29f-414cd3e53450",
+          "sector": "Finance",
+          "score": 30
+        },
+        {
+          "articleId": "26c38767-eb5c-4690-b185-d2d6431d0bca",
+          "sector": "Finance",
+          "score": 28
+        },
+        {
+          "articleId": "291d4bbc-86ae-4c0c-bbb2-2ed358d900ba",
+          "sector": "Business",
+          "score": 96
+        },
+        {
+          "articleId": "4e0f93de-2000-4227-b4e5-de8cd2daed12",
+          "sector": "Business",
+          "score": 90
+        },
+        {
+          "articleId": "7a26aa9a-af48-422b-a41b-0ffce59c8df5",
+          "sector": "Business",
+          "score": 72
+        },
+        {
+          "articleId": "26c00993-6450-41df-bea3-1304fe1448c1",
+          "sector": "Business",
+          "score": 70
+        },
+        {
+          "articleId": "f6f6b1bd-2e16-452d-a88b-560db1741bb4",
+          "sector": "Business",
+          "score": 62
+        },
+        {
+          "articleId": "ebdf7a3e-e60c-44f0-8b78-05ee709933f3",
+          "sector": "Business",
+          "score": 58
+        },
+        {
+          "articleId": "09746b94-8810-4495-ab0c-f824ab81542f",
+          "sector": "Business",
+          "score": 42
+        }
+      ],
+      [
+        {
+          "articleId": "47b758f7-3111-4524-8ed9-8133ba777505",
+          "sector": "Technology",
+          "score": 95
+        },
+        {
+          "articleId": "c4a41e59-1299-45cb-b4b2-942adf7fd9f2",
+          "sector": "Technology",
+          "score": 86
+        },
+        {
+          "articleId": "1ba3a3ff-debf-4164-8065-dc682fcb7027",
+          "sector": "Technology",
+          "score": 80
+        },
+        {
+          "articleId": "9ecae0a1-7bb2-4cf0-a6a6-3a198119bf7c",
+          "sector": "Technology",
+          "score": 70
+        },
+        {
+          "articleId": "df9b31ac-71c7-4a8e-877f-892a702d1a96",
+          "sector": "Technology",
+          "score": 64
+        },
+        {
+          "articleId": "08623ff3-b6a9-4fd3-87a9-a567e42aa4ef",
+          "sector": "Technology",
+          "score": 58
+        },
+        {
+          "articleId": "4ac4d59c-d387-45fe-8328-471124221eb0",
+          "sector": "Finance",
+          "score": 98
+        },
+        {
+          "articleId": "9962f905-6711-4c53-98ae-bd9fb15be5a1",
+          "sector": "Finance",
+          "score": 65
+        },
+        {
+          "articleId": "689ade33-8787-4d3d-b3d2-5490e4df187f",
+          "sector": "Finance",
+          "score": 42
+        },
+        {
+          "articleId": "234c17b7-e3e2-4d9b-8706-536c3dd599e7",
+          "sector": "Finance",
+          "score": 37
+        },
+        {
+          "articleId": "26c38767-eb5c-4690-b185-d2d6431d0bca",
+          "sector": "Finance",
+          "score": 32
+        },
+        {
+          "articleId": "9a22a80f-0977-405a-812e-c3b197e04439",
+          "sector": "Finance",
+          "score": 28
+        },
+        {
+          "articleId": "5f26b9a2-dff7-4d8d-b29f-414cd3e53450",
+          "sector": "Finance",
+          "score": 25
+        },
+        {
+          "articleId": "291d4bbc-86ae-4c0c-bbb2-2ed358d900ba",
+          "sector": "Business",
+          "score": 96
+        },
+        {
+          "articleId": "4e0f93de-2000-4227-b4e5-de8cd2daed12",
+          "sector": "Business",
+          "score": 90
+        },
+        {
+          "articleId": "7a26aa9a-af48-422b-a41b-0ffce59c8df5",
+          "sector": "Business",
+          "score": 73
+        },
+        {
+          "articleId": "26c00993-6450-41df-bea3-1304fe1448c1",
+          "sector": "Business",
+          "score": 69
+        },
+        {
+          "articleId": "f6f6b1bd-2e16-452d-a88b-560db1741bb4",
+          "sector": "Business",
+          "score": 64
+        },
+        {
+          "articleId": "ebdf7a3e-e60c-44f0-8b78-05ee709933f3",
+          "sector": "Business",
+          "score": 60
+        },
+        {
+          "articleId": "a342cc03-bdd3-4996-80fa-a24f3de9fc06",
+          "sector": "Business",
+          "score": 50
+        }
+      ],
+      [
+        {
+          "articleId": "47b758f7-3111-4524-8ed9-8133ba777505",
+          "sector": "Technology",
+          "score": 95
+        },
+        {
+          "articleId": "c4a41e59-1299-45cb-b4b2-942adf7fd9f2",
+          "sector": "Technology",
+          "score": 88
+        },
+        {
+          "articleId": "9ecae0a1-7bb2-4cf0-a6a6-3a198119bf7c",
+          "sector": "Technology",
+          "score": 82
+        },
+        {
+          "articleId": "df9b31ac-71c7-4a8e-877f-892a702d1a96",
+          "sector": "Technology",
+          "score": 76
+        },
+        {
+          "articleId": "f865861a-9cfb-4315-88c7-73baa9a5762c",
+          "sector": "Technology",
+          "score": 72
+        },
+        {
+          "articleId": "1ba3a3ff-debf-4164-8065-dc682fcb7027",
+          "sector": "Technology",
+          "score": 68
+        },
+        {
+          "articleId": "08623ff3-b6a9-4fd3-87a9-a567e42aa4ef",
+          "sector": "Technology",
+          "score": 58
+        },
+        {
+          "articleId": "4ac4d59c-d387-45fe-8328-471124221eb0",
+          "sector": "Finance",
+          "score": 100
+        },
+        {
+          "articleId": "9962f905-6711-4c53-98ae-bd9fb15be5a1",
+          "sector": "Finance",
+          "score": 78
+        },
+        {
+          "articleId": "689ade33-8787-4d3d-b3d2-5490e4df187f",
+          "sector": "Finance",
+          "score": 72
+        },
+        {
+          "articleId": "26c38767-eb5c-4690-b185-d2d6431d0bca",
+          "sector": "Finance",
+          "score": 63
+        },
+        {
+          "articleId": "9a22a80f-0977-405a-812e-c3b197e04439",
+          "sector": "Finance",
+          "score": 54
+        },
+        {
+          "articleId": "5f26b9a2-dff7-4d8d-b29f-414cd3e53450",
+          "sector": "Finance",
+          "score": 51
+        },
+        {
+          "articleId": "234c17b7-e3e2-4d9b-8706-536c3dd599e7",
+          "sector": "Finance",
+          "score": 47
+        },
+        {
+          "articleId": "291d4bbc-86ae-4c0c-bbb2-2ed358d900ba",
+          "sector": "Business",
+          "score": 98
+        },
+        {
+          "articleId": "4e0f93de-2000-4227-b4e5-de8cd2daed12",
+          "sector": "Business",
+          "score": 94
+        },
+        {
+          "articleId": "7a26aa9a-af48-422b-a41b-0ffce59c8df5",
+          "sector": "Business",
+          "score": 89
+        },
+        {
+          "articleId": "26c00993-6450-41df-bea3-1304fe1448c1",
+          "sector": "Business",
+          "score": 84
+        },
+        {
+          "articleId": "f6f6b1bd-2e16-452d-a88b-560db1741bb4",
+          "sector": "Business",
+          "score": 79
+        },
+        {
+          "articleId": "ebdf7a3e-e60c-44f0-8b78-05ee709933f3",
+          "sector": "Business",
+          "score": 75
+        },
+        {
+          "articleId": "09746b94-8810-4495-ab0c-f824ab81542f",
+          "sector": "Business",
+          "score": 67
+        }
+      ],
+      [
+        {
+          "articleId": "47b758f7-3111-4524-8ed9-8133ba777505",
+          "sector": "Technology",
+          "score": 96
+        },
+        {
+          "articleId": "c4a41e59-1299-45cb-b4b2-942adf7fd9f2",
+          "sector": "Technology",
+          "score": 86
+        },
+        {
+          "articleId": "9ecae0a1-7bb2-4cf0-a6a6-3a198119bf7c",
+          "sector": "Technology",
+          "score": 78
+        },
+        {
+          "articleId": "1ba3a3ff-debf-4164-8065-dc682fcb7027",
+          "sector": "Technology",
+          "score": 75
+        },
+        {
+          "articleId": "df9b31ac-71c7-4a8e-877f-892a702d1a96",
+          "sector": "Technology",
+          "score": 70
+        },
+        {
+          "articleId": "f865861a-9cfb-4315-88c7-73baa9a5762c",
+          "sector": "Technology",
+          "score": 67
+        },
+        {
+          "articleId": "665db9e2-2a75-437a-92ab-f01c1ef7e862",
+          "sector": "Technology",
+          "score": 61
+        },
+        {
+          "articleId": "4ac4d59c-d387-45fe-8328-471124221eb0",
+          "sector": "Finance",
+          "score": 100
+        },
+        {
+          "articleId": "9962f905-6711-4c53-98ae-bd9fb15be5a1",
+          "sector": "Finance",
+          "score": 78
+        },
+        {
+          "articleId": "689ade33-8787-4d3d-b3d2-5490e4df187f",
+          "sector": "Finance",
+          "score": 73
+        },
+        {
+          "articleId": "234c17b7-e3e2-4d9b-8706-536c3dd599e7",
+          "sector": "Finance",
+          "score": 59
+        },
+        {
+          "articleId": "9a22a80f-0977-405a-812e-c3b197e04439",
+          "sector": "Finance",
+          "score": 52
+        },
+        {
+          "articleId": "26c38767-eb5c-4690-b185-d2d6431d0bca",
+          "sector": "Finance",
+          "score": 48
+        },
+        {
+          "articleId": "5f26b9a2-dff7-4d8d-b29f-414cd3e53450",
+          "sector": "Finance",
+          "score": 45
+        },
+        {
+          "articleId": "291d4bbc-86ae-4c0c-bbb2-2ed358d900ba",
+          "sector": "Business",
+          "score": 100
+        },
+        {
+          "articleId": "4e0f93de-2000-4227-b4e5-de8cd2daed12",
+          "sector": "Business",
+          "score": 96
+        },
+        {
+          "articleId": "7a26aa9a-af48-422b-a41b-0ffce59c8df5",
+          "sector": "Business",
+          "score": 91
+        },
+        {
+          "articleId": "26c00993-6450-41df-bea3-1304fe1448c1",
+          "sector": "Business",
+          "score": 82
+        },
+        {
+          "articleId": "f6f6b1bd-2e16-452d-a88b-560db1741bb4",
+          "sector": "Business",
+          "score": 76
+        },
+        {
+          "articleId": "d1294092-dc1b-40a0-bf9f-e0f53646cdd8",
+          "sector": "Business",
+          "score": 74
+        },
+        {
+          "articleId": "ebdf7a3e-e60c-44f0-8b78-05ee709933f3",
+          "sector": "Business",
+          "score": 70
+        }
+      ],
+      [
+        {
+          "articleId": "47b758f7-3111-4524-8ed9-8133ba777505",
+          "sector": "Technology",
+          "score": 94
+        },
+        {
+          "articleId": "c4a41e59-1299-45cb-b4b2-942adf7fd9f2",
+          "sector": "Technology",
+          "score": 86
+        },
+        {
+          "articleId": "1ba3a3ff-debf-4164-8065-dc682fcb7027",
+          "sector": "Technology",
+          "score": 82
+        },
+        {
+          "articleId": "9ecae0a1-7bb2-4cf0-a6a6-3a198119bf7c",
+          "sector": "Technology",
+          "score": 76
+        },
+        {
+          "articleId": "df9b31ac-71c7-4a8e-877f-892a702d1a96",
+          "sector": "Technology",
+          "score": 73
+        },
+        {
+          "articleId": "f865861a-9cfb-4315-88c7-73baa9a5762c",
+          "sector": "Technology",
+          "score": 70
+        },
+        {
+          "articleId": "c2d17cd1-f074-4646-b692-3fc61f653532",
+          "sector": "Technology",
+          "score": 55
+        },
+        {
+          "articleId": "4ac4d59c-d387-45fe-8328-471124221eb0",
+          "sector": "Finance",
+          "score": 100
+        },
+        {
+          "articleId": "9962f905-6711-4c53-98ae-bd9fb15be5a1",
+          "sector": "Finance",
+          "score": 72
+        },
+        {
+          "articleId": "689ade33-8787-4d3d-b3d2-5490e4df187f",
+          "sector": "Finance",
+          "score": 68
+        },
+        {
+          "articleId": "234c17b7-e3e2-4d9b-8706-536c3dd599e7",
+          "sector": "Finance",
+          "score": 63
+        },
+        {
+          "articleId": "9a22a80f-0977-405a-812e-c3b197e04439",
+          "sector": "Finance",
+          "score": 48
+        },
+        {
+          "articleId": "5f26b9a2-dff7-4d8d-b29f-414cd3e53450",
+          "sector": "Finance",
+          "score": 45
+        },
+        {
+          "articleId": "26c38767-eb5c-4690-b185-d2d6431d0bca",
+          "sector": "Finance",
+          "score": 42
+        },
+        {
+          "articleId": "291d4bbc-86ae-4c0c-bbb2-2ed358d900ba",
+          "sector": "Business",
+          "score": 98
+        },
+        {
+          "articleId": "4e0f93de-2000-4227-b4e5-de8cd2daed12",
+          "sector": "Business",
+          "score": 91
+        },
+        {
+          "articleId": "7a26aa9a-af48-422b-a41b-0ffce59c8df5",
+          "sector": "Business",
+          "score": 84
+        },
+        {
+          "articleId": "26c00993-6450-41df-bea3-1304fe1448c1",
+          "sector": "Business",
+          "score": 79
+        },
+        {
+          "articleId": "f6f6b1bd-2e16-452d-a88b-560db1741bb4",
+          "sector": "Business",
+          "score": 72
+        },
+        {
+          "articleId": "d1294092-dc1b-40a0-bf9f-e0f53646cdd8",
+          "sector": "Business",
+          "score": 70
+        },
+        {
+          "articleId": "ebdf7a3e-e60c-44f0-8b78-05ee709933f3",
+          "sector": "Business",
+          "score": 67
+        }
+      ],
+      [
+        {
+          "articleId": "47b758f7-3111-4524-8ed9-8133ba777505",
+          "sector": "Technology",
+          "score": 96
+        },
+        {
+          "articleId": "c4a41e59-1299-45cb-b4b2-942adf7fd9f2",
+          "sector": "Technology",
+          "score": 88
+        },
+        {
+          "articleId": "9ecae0a1-7bb2-4cf0-a6a6-3a198119bf7c",
+          "sector": "Technology",
+          "score": 78
+        },
+        {
+          "articleId": "1ba3a3ff-debf-4164-8065-dc682fcb7027",
+          "sector": "Technology",
+          "score": 76
+        },
+        {
+          "articleId": "df9b31ac-71c7-4a8e-877f-892a702d1a96",
+          "sector": "Technology",
+          "score": 71
+        },
+        {
+          "articleId": "f865861a-9cfb-4315-88c7-73baa9a5762c",
+          "sector": "Technology",
+          "score": 68
+        },
+        {
+          "articleId": "c2d17cd1-f074-4646-b692-3fc61f653532",
+          "sector": "Technology",
+          "score": 52
+        },
+        {
+          "articleId": "4ac4d59c-d387-45fe-8328-471124221eb0",
+          "sector": "Finance",
+          "score": 99
+        },
+        {
+          "articleId": "9962f905-6711-4c53-98ae-bd9fb15be5a1",
+          "sector": "Finance",
+          "score": 76
+        },
+        {
+          "articleId": "689ade33-8787-4d3d-b3d2-5490e4df187f",
+          "sector": "Finance",
+          "score": 68
+        },
+        {
+          "articleId": "234c17b7-e3e2-4d9b-8706-536c3dd599e7",
+          "sector": "Finance",
+          "score": 63
+        },
+        {
+          "articleId": "26c38767-eb5c-4690-b185-d2d6431d0bca",
+          "sector": "Finance",
+          "score": 58
+        },
+        {
+          "articleId": "9a22a80f-0977-405a-812e-c3b197e04439",
+          "sector": "Finance",
+          "score": 48
+        },
+        {
+          "articleId": "5f26b9a2-dff7-4d8d-b29f-414cd3e53450",
+          "sector": "Finance",
+          "score": 44
+        },
+        {
+          "articleId": "291d4bbc-86ae-4c0c-bbb2-2ed358d900ba",
+          "sector": "Business",
+          "score": 98
+        },
+        {
+          "articleId": "4e0f93de-2000-4227-b4e5-de8cd2daed12",
+          "sector": "Business",
+          "score": 94
+        },
+        {
+          "articleId": "7a26aa9a-af48-422b-a41b-0ffce59c8df5",
+          "sector": "Business",
+          "score": 86
+        },
+        {
+          "articleId": "26c00993-6450-41df-bea3-1304fe1448c1",
+          "sector": "Business",
+          "score": 79
+        },
+        {
+          "articleId": "f6f6b1bd-2e16-452d-a88b-560db1741bb4",
+          "sector": "Business",
+          "score": 73
+        },
+        {
+          "articleId": "ebdf7a3e-e60c-44f0-8b78-05ee709933f3",
+          "sector": "Business",
+          "score": 70
+        },
+        {
+          "articleId": "09746b94-8810-4495-ab0c-f824ab81542f",
+          "sector": "Business",
+          "score": 46
+        }
+      ],
+      [
+        {
+          "articleId": "47b758f7-3111-4524-8ed9-8133ba777505",
+          "sector": "Technology",
+          "score": 94
+        },
+        {
+          "articleId": "08623ff3-b6a9-4fd3-87a9-a567e42aa4ef",
+          "sector": "Technology",
+          "score": 84
+        },
+        {
+          "articleId": "c4a41e59-1299-45cb-b4b2-942adf7fd9f2",
+          "sector": "Technology",
+          "score": 82
+        },
+        {
+          "articleId": "9ecae0a1-7bb2-4cf0-a6a6-3a198119bf7c",
+          "sector": "Technology",
+          "score": 67
+        },
+        {
+          "articleId": "df9b31ac-71c7-4a8e-877f-892a702d1a96",
+          "sector": "Technology",
+          "score": 62
+        },
+        {
+          "articleId": "1ba3a3ff-debf-4164-8065-dc682fcb7027",
+          "sector": "Technology",
+          "score": 59
+        },
+        {
+          "articleId": "f865861a-9cfb-4315-88c7-73baa9a5762c",
+          "sector": "Technology",
+          "score": 54
+        },
+        {
+          "articleId": "4ac4d59c-d387-45fe-8328-471124221eb0",
+          "sector": "Finance",
+          "score": 99
+        },
+        {
+          "articleId": "9962f905-6711-4c53-98ae-bd9fb15be5a1",
+          "sector": "Finance",
+          "score": 78
+        },
+        {
+          "articleId": "26c38767-eb5c-4690-b185-d2d6431d0bca",
+          "sector": "Finance",
+          "score": 58
+        },
+        {
+          "articleId": "9a22a80f-0977-405a-812e-c3b197e04439",
+          "sector": "Finance",
+          "score": 49
+        },
+        {
+          "articleId": "234c17b7-e3e2-4d9b-8706-536c3dd599e7",
+          "sector": "Finance",
+          "score": 46
+        },
+        {
+          "articleId": "689ade33-8787-4d3d-b3d2-5490e4df187f",
+          "sector": "Finance",
+          "score": 43
+        },
+        {
+          "articleId": "5f26b9a2-dff7-4d8d-b29f-414cd3e53450",
+          "sector": "Finance",
+          "score": 39
+        },
+        {
+          "articleId": "291d4bbc-86ae-4c0c-bbb2-2ed358d900ba",
+          "sector": "Business",
+          "score": 98
+        },
+        {
+          "articleId": "4e0f93de-2000-4227-b4e5-de8cd2daed12",
+          "sector": "Business",
+          "score": 94
+        },
+        {
+          "articleId": "f6f6b1bd-2e16-452d-a88b-560db1741bb4",
+          "sector": "Business",
+          "score": 84
+        },
+        {
+          "articleId": "26c00993-6450-41df-bea3-1304fe1448c1",
+          "sector": "Business",
+          "score": 79
+        },
+        {
+          "articleId": "7a26aa9a-af48-422b-a41b-0ffce59c8df5",
+          "sector": "Business",
+          "score": 76
+        },
+        {
+          "articleId": "ebdf7a3e-e60c-44f0-8b78-05ee709933f3",
+          "sector": "Business",
+          "score": 67
+        },
+        {
+          "articleId": "09746b94-8810-4495-ab0c-f824ab81542f",
+          "sector": "Business",
+          "score": 56
+        }
+      ],
+      [
+        {
+          "articleId": "47b758f7-3111-4524-8ed9-8133ba777505",
+          "sector": "Technology",
+          "score": 94
+        },
+        {
+          "articleId": "c4a41e59-1299-45cb-b4b2-942adf7fd9f2",
+          "sector": "Technology",
+          "score": 87
+        },
+        {
+          "articleId": "1ba3a3ff-debf-4164-8065-dc682fcb7027",
+          "sector": "Technology",
+          "score": 84
+        },
+        {
+          "articleId": "9ecae0a1-7bb2-4cf0-a6a6-3a198119bf7c",
+          "sector": "Technology",
+          "score": 79
+        },
+        {
+          "articleId": "df9b31ac-71c7-4a8e-877f-892a702d1a96",
+          "sector": "Technology",
+          "score": 75
+        },
+        {
+          "articleId": "f865861a-9cfb-4315-88c7-73baa9a5762c",
+          "sector": "Technology",
+          "score": 72
+        },
+        {
+          "articleId": "c2d17cd1-f074-4646-b692-3fc61f653532",
+          "sector": "Technology",
+          "score": 56
+        },
+        {
+          "articleId": "4ac4d59c-d387-45fe-8328-471124221eb0",
+          "sector": "Finance",
+          "score": 99
+        },
+        {
+          "articleId": "9962f905-6711-4c53-98ae-bd9fb15be5a1",
+          "sector": "Finance",
+          "score": 86
+        },
+        {
+          "articleId": "689ade33-8787-4d3d-b3d2-5490e4df187f",
+          "sector": "Finance",
+          "score": 78
+        },
+        {
+          "articleId": "234c17b7-e3e2-4d9b-8706-536c3dd599e7",
+          "sector": "Finance",
+          "score": 71
+        },
+        {
+          "articleId": "26c38767-eb5c-4690-b185-d2d6431d0bca",
+          "sector": "Finance",
+          "score": 65
+        },
+        {
+          "articleId": "9a22a80f-0977-405a-812e-c3b197e04439",
+          "sector": "Finance",
+          "score": 53
+        },
+        {
+          "articleId": "5f26b9a2-dff7-4d8d-b29f-414cd3e53450",
+          "sector": "Finance",
+          "score": 50
+        },
+        {
+          "articleId": "291d4bbc-86ae-4c0c-bbb2-2ed358d900ba",
+          "sector": "Business",
+          "score": 98
+        },
+        {
+          "articleId": "4e0f93de-2000-4227-b4e5-de8cd2daed12",
+          "sector": "Business",
+          "score": 94
+        },
+        {
+          "articleId": "7a26aa9a-af48-422b-a41b-0ffce59c8df5",
+          "sector": "Business",
+          "score": 88
+        },
+        {
+          "articleId": "26c00993-6450-41df-bea3-1304fe1448c1",
+          "sector": "Business",
+          "score": 84
+        },
+        {
+          "articleId": "ebdf7a3e-e60c-44f0-8b78-05ee709933f3",
+          "sector": "Business",
+          "score": 80
+        },
+        {
+          "articleId": "f6f6b1bd-2e16-452d-a88b-560db1741bb4",
+          "sector": "Business",
+          "score": 77
+        },
+        {
+          "articleId": "d1294092-dc1b-40a0-bf9f-e0f53646cdd8",
+          "sector": "Business",
+          "score": 75
+        }
+      ],
+      [
+        {
+          "articleId": "47b758f7-3111-4524-8ed9-8133ba777505",
+          "sector": "Technology",
+          "score": 93
+        },
+        {
+          "articleId": "c4a41e59-1299-45cb-b4b2-942adf7fd9f2",
+          "sector": "Technology",
+          "score": 84
+        },
+        {
+          "articleId": "9ecae0a1-7bb2-4cf0-a6a6-3a198119bf7c",
+          "sector": "Technology",
+          "score": 76
+        },
+        {
+          "articleId": "1ba3a3ff-debf-4164-8065-dc682fcb7027",
+          "sector": "Technology",
+          "score": 72
+        },
+        {
+          "articleId": "df9b31ac-71c7-4a8e-877f-892a702d1a96",
+          "sector": "Technology",
+          "score": 68
+        },
+        {
+          "articleId": "08623ff3-b6a9-4fd3-87a9-a567e42aa4ef",
+          "sector": "Technology",
+          "score": 61
+        },
+        {
+          "articleId": "f865861a-9cfb-4315-88c7-73baa9a5762c",
+          "sector": "Technology",
+          "score": 55
+        },
+        {
+          "articleId": "4ac4d59c-d387-45fe-8328-471124221eb0",
+          "sector": "Finance",
+          "score": 98
+        },
+        {
+          "articleId": "9962f905-6711-4c53-98ae-bd9fb15be5a1",
+          "sector": "Finance",
+          "score": 72
+        },
+        {
+          "articleId": "689ade33-8787-4d3d-b3d2-5490e4df187f",
+          "sector": "Finance",
+          "score": 67
+        },
+        {
+          "articleId": "234c17b7-e3e2-4d9b-8706-536c3dd599e7",
+          "sector": "Finance",
+          "score": 63
+        },
+        {
+          "articleId": "26c38767-eb5c-4690-b185-d2d6431d0bca",
+          "sector": "Finance",
+          "score": 52
+        },
+        {
+          "articleId": "9a22a80f-0977-405a-812e-c3b197e04439",
+          "sector": "Finance",
+          "score": 46
+        },
+        {
+          "articleId": "5f26b9a2-dff7-4d8d-b29f-414cd3e53450",
+          "sector": "Finance",
+          "score": 43
+        },
+        {
+          "articleId": "291d4bbc-86ae-4c0c-bbb2-2ed358d900ba",
+          "sector": "Business",
+          "score": 96
+        },
+        {
+          "articleId": "4e0f93de-2000-4227-b4e5-de8cd2daed12",
+          "sector": "Business",
+          "score": 91
+        },
+        {
+          "articleId": "7a26aa9a-af48-422b-a41b-0ffce59c8df5",
+          "sector": "Business",
+          "score": 84
+        },
+        {
+          "articleId": "26c00993-6450-41df-bea3-1304fe1448c1",
+          "sector": "Business",
+          "score": 80
+        },
+        {
+          "articleId": "f6f6b1bd-2e16-452d-a88b-560db1741bb4",
+          "sector": "Business",
+          "score": 70
+        },
+        {
+          "articleId": "d1294092-dc1b-40a0-bf9f-e0f53646cdd8",
+          "sector": "Business",
+          "score": 68
+        },
+        {
+          "articleId": "ebdf7a3e-e60c-44f0-8b78-05ee709933f3",
+          "sector": "Business",
+          "score": 64
+        }
+      ],
+      [
+        {
+          "articleId": "47b758f7-3111-4524-8ed9-8133ba777505",
+          "sector": "Technology",
+          "score": 94
+        },
+        {
+          "articleId": "c4a41e59-1299-45cb-b4b2-942adf7fd9f2",
+          "sector": "Technology",
+          "score": 84
+        },
+        {
+          "articleId": "1ba3a3ff-debf-4164-8065-dc682fcb7027",
+          "sector": "Technology",
+          "score": 78
+        },
+        {
+          "articleId": "9ecae0a1-7bb2-4cf0-a6a6-3a198119bf7c",
+          "sector": "Technology",
+          "score": 68
+        },
+        {
+          "articleId": "df9b31ac-71c7-4a8e-877f-892a702d1a96",
+          "sector": "Technology",
+          "score": 65
+        },
+        {
+          "articleId": "f865861a-9cfb-4315-88c7-73baa9a5762c",
+          "sector": "Technology",
+          "score": 60
+        },
+        {
+          "articleId": "c2d17cd1-f074-4646-b692-3fc61f653532",
+          "sector": "Technology",
+          "score": 58
+        },
+        {
+          "articleId": "4ac4d59c-d387-45fe-8328-471124221eb0",
+          "sector": "Finance",
+          "score": 99
+        },
+        {
+          "articleId": "9962f905-6711-4c53-98ae-bd9fb15be5a1",
+          "sector": "Finance",
+          "score": 70
+        },
+        {
+          "articleId": "689ade33-8787-4d3d-b3d2-5490e4df187f",
+          "sector": "Finance",
+          "score": 62
+        },
+        {
+          "articleId": "234c17b7-e3e2-4d9b-8706-536c3dd599e7",
+          "sector": "Finance",
+          "score": 55
+        },
+        {
+          "articleId": "5f26b9a2-dff7-4d8d-b29f-414cd3e53450",
+          "sector": "Finance",
+          "score": 50
+        },
+        {
+          "articleId": "9a22a80f-0977-405a-812e-c3b197e04439",
+          "sector": "Finance",
+          "score": 38
+        },
+        {
+          "articleId": "26c38767-eb5c-4690-b185-d2d6431d0bca",
+          "sector": "Finance",
+          "score": 32
+        },
+        {
+          "articleId": "291d4bbc-86ae-4c0c-bbb2-2ed358d900ba",
+          "sector": "Business",
+          "score": 96
+        },
+        {
+          "articleId": "4e0f93de-2000-4227-b4e5-de8cd2daed12",
+          "sector": "Business",
+          "score": 92
+        },
+        {
+          "articleId": "7a26aa9a-af48-422b-a41b-0ffce59c8df5",
+          "sector": "Business",
+          "score": 85
+        },
+        {
+          "articleId": "f6f6b1bd-2e16-452d-a88b-560db1741bb4",
+          "sector": "Business",
+          "score": 80
+        },
+        {
+          "articleId": "ebdf7a3e-e60c-44f0-8b78-05ee709933f3",
+          "sector": "Business",
+          "score": 76
+        },
+        {
+          "articleId": "26c00993-6450-41df-bea3-1304fe1448c1",
+          "sector": "Business",
+          "score": 75
+        },
+        {
+          "articleId": "a342cc03-bdd3-4996-80fa-a24f3de9fc06",
+          "sector": "Business",
+          "score": 60
+        }
+      ]
+    ]
+  }
+}

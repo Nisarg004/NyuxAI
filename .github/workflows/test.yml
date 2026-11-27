@@ -1,0 +1,45 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:14
+        env:
+          POSTGRES_USER: user
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: brieff_ci
+        ports:
+          - 54329:5432
+        options: >-
+          --health-cmd "pg_isready -U user -d brieff_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    # Placeholder values only: the suite makes no model calls and sends no email, and the
+    # local-database guard refuses to run if DATABASE_URL isn't local or RESEND_API_KEY is set.
+    env:
+      DATABASE_URL: postgresql://user@localhost:54329/brieff_ci
+      RESEND_API_KEY: ""
+      CRON_SECRET: ci-test-secret
+      OPENAI_API_KEY: ci-placeholder-not-a-real-key
+      MODEL_WRITER: ci-placeholder
+      MODEL_FAST: ci-placeholder
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run db:migrate
+      - name: npm test
+        run: npm test

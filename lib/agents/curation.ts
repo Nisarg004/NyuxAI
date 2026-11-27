@@ -1,9 +1,9 @@
 import { eq, inArray } from "drizzle-orm";
 import { db } from "../db";
 import { articles, sources } from "../db/schema";
-import type { TokenUsage } from "../llm";
+import { ZERO_USAGE, type TokenUsage } from "../llm";
 import { ensureBriefs, type ArticleBrief } from "./article-brief";
-import { profileQuery, selectCandidates } from "./candidates";
+import { profileQuery, selectCandidates, selectLegacyCandidates } from "./candidates";
 import { runCurator } from "./curator";
 import type { ResearchInput } from "./researcher";
 
@@ -66,11 +66,15 @@ export async function curateAndBrief(
   const curatorStart = Date.now();
   log({ stage: "curator", event: "start", at: now(), sectors: input.sectors, candidateLimit: input.maxCandidates ?? null });
 
-  const pool = await selectCandidates({
-    sectors: input.sectors,
-    queryText: profileQuery({ roleTitle: input.roleTitle, keywords: input.keywords, feedbackProfile: input.feedbackProfile }),
-    limit: input.maxCandidates,
-  });
+  // BENCH_CURATOR_POOL=legacy reproduces the pre-clustering Curator input, for scripts/bench-tokens.ts only.
+  const legacy = process.env.BENCH_CURATOR_POOL === "legacy";
+  const pool = legacy
+    ? { candidates: await selectLegacyCandidates(input.sectors, input.maxCandidates), stats: { rawCount: 0, storyCount: 0, prefiltered: false }, usage: ZERO_USAGE }
+    : await selectCandidates({
+        sectors: input.sectors,
+        queryText: profileQuery({ roleTitle: input.roleTitle, keywords: input.keywords, feedbackProfile: input.feedbackProfile }),
+        limit: input.maxCandidates,
+      });
   const prefilterUsage = track(pool.usage);
   const curatorResult = await runCurator({
     roleTitle: input.roleTitle,
@@ -79,6 +83,7 @@ export async function curateAndBrief(
     sectors: input.sectors,
     candidates: pool.candidates,
     perSector: Math.min(10, cap + (input.extraCandidates ?? EXTRA_CANDIDATES)),
+    ...(legacy ? { legacyPrompt: true, excerptChars: null } : {}),
   });
   const curatorUsage = track(curatorResult.usage);
 

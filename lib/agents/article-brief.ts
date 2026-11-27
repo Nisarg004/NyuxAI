@@ -12,7 +12,14 @@ import { runResearcher, type ResearchedItem, type ResearchInput } from "./resear
 // Editor pass over the same source text.
 
 const CHUNK_SIZE = 6;
-const SECTOR_CONCURRENCY = 6;
+const DEFAULT_SECTOR_CONCURRENCY = 6;
+
+// PIPELINE_SECTOR_CONCURRENCY=1 runs sectors one at a time, the strategy scripts/bench-pipeline.ts
+// compares against. Read per call so a benchmark can interleave both strategies in one process.
+export function sectorConcurrency(env: Record<string, string | undefined> = process.env): number {
+  const n = Number(env.PIPELINE_SECTOR_CONCURRENCY);
+  return Number.isInteger(n) && n > 0 ? n : DEFAULT_SECTOR_CONCURRENCY;
+}
 
 export type ArticleBrief = {
   articleId: string;
@@ -214,7 +221,7 @@ export async function ensureBriefs(
   }
 
   const sectors = [...bySector.entries()];
-  await runWithConcurrency(sectors, SECTOR_CONCURRENCY, async ([sector, items]) => {
+  await runWithConcurrency(sectors, sectorConcurrency(), async ([sector, items]) => {
     const start = Date.now();
     log({ stage: "writer", event: "start", at: now(), sector, attempt: 1, itemCount: items.length });
     const outcome = await writeSector(items);

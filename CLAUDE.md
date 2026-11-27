@@ -331,6 +331,14 @@ Tests: `lib/jobs/queue.test.ts` (race, lease expiry, attempt cap), `lib/jobs/wor
 (lead window, send-on-slot, unsubscribed-in-window), `lib/cron/dispatch.test.ts` (CAS race).
 DB tests that run a worker must pass `userIds` so they never claim real jobs.
 
+## Hosting
+
+Production is Vercel (project `nyuxai`, https://nyuxai.vercel.app), deployed with
+`npx vercel deploy --prod` (Vercel isn't linked to the GitHub repo, so a push does not deploy).
+The database is Supabase Postgres in `ap-south-1`; `vercel.json` pins functions to `bom1` next
+to it. Keep them in the same region: ingest makes hundreds of queries and timed out at 300s for
+ten days while functions ran in `iad1`. Apply migrations before deploying code that needs them.
+
 ## Benchmarks and CI
 
 `.github/workflows/test.yml` runs `npm test` against a Postgres 14 service on every push to `main`

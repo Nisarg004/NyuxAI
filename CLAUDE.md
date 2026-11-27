@@ -52,7 +52,8 @@ All timestamps are `timestamptz` (`{ withTimezone: true }`).
   default `daily`; `computeNextRunAt` in `lib/schedule.ts` never returns an off day, so the
   dispatcher can't schedule one), `mode` (`sectors|role`, default
   `sectors`), `depth`
-  (`brief|standard|deep`, default `standard`), `keywords` (text[]), `feedback_profile`
+  (`brief|standard|deep`, default `standard`; the UI offers only brief and standard, `deep` stays
+  in the enum for old rows and reads as standard), `keywords` (text[]), `feedback_profile`
   (nullable text), `feedback_profile_updated_at`, `next_run_at`, `is_active`
 - **`sources`** — `id`, `sector`, `name`, `rss_url`, `weight` (default 1), `is_active`,
   `consecutive_failures` (int, default 0) — not in the original CC.md schema; added so
@@ -330,6 +331,25 @@ Tests: `lib/jobs/queue.test.ts` (race, lease expiry, attempt cap), `lib/jobs/wor
 (lead window, send-on-slot, unsubscribed-in-window), `lib/cron/dispatch.test.ts` (CAS race).
 DB tests that run a worker must pass `userIds` so they never claim real jobs.
 
+## Benchmarks and CI
+
+`.github/workflows/test.yml` runs `npm test` against a Postgres 14 service on every push to `main`
+and every pull request (placeholder model keys; the suite makes no model calls and sends no email).
+
+`npm run bench:pipeline` (wall clock, sector concurrency 6 vs 1 via `PIPELINE_SECTOR_CONCURRENCY`)
+and `npm run bench:tokens` (Curator input with and without story clustering, via
+`BENCH_CURATOR_POOL=legacy`) make real model calls against a local database; results land in
+`bench/results/`. `scripts/bench-historical.sh` reconstructs the first sequential pipeline from
+`af2fbeb` for comparison. The legacy switches exist only for these benchmarks; production never
+sets them.
+
 ## Not built
 
-Nothing outstanding from CC.md's phases 1–7.
+Nothing outstanding from CC.md's phases 1–7. Still open on the product roadmap:
+
+- **Payments**: no Stripe or paid plans; every account is free.
+- **Channels**: email and the web app only. No Slack, Telegram or WhatsApp.
+- **Email domain**: production mail only reaches recipients once a sending domain is verified in
+  Resend and `EMAIL_FROM` is set.
+- **Shared-edition feedback**: sector-mode readers' feedback is recorded but can't shape a shared
+  edition.

@@ -73,30 +73,31 @@ async function fetchAndPersistFeed(source: typeof sources.$inferSelect): Promise
       return Number.isNaN(publishedAt) || publishedAt >= cutoff;
     });
 
-    let inserted = 0;
+    // One INSERT per feed, not one per item: each round trip to the database costs real time when
+    // the function and the database sit in different regions, and ingest has a 300s ceiling.
+    const byHash = new Map<string, typeof articles.$inferInsert>();
     for (const item of fresh) {
       if (!item.title || !item.link) continue;
-
       const contentHash = normalizeContentHash(item.title, source.rssUrl);
+      if (byHash.has(contentHash)) continue;
       const publishedAt = item.pubDate ? new Date(item.pubDate) : null;
-
-      const rows = await db
-        .insert(articles)
-        .values({
-          sourceId: source.id,
-          sector: source.sector,
-          title: item.title,
-          url: item.link,
-          author: item.creator ?? item.author ?? null,
-          publishedAt: publishedAt && !Number.isNaN(publishedAt.getTime()) ? publishedAt : null,
-          excerpt: item.contentSnippet ?? item.content ?? null,
-          contentHash,
-        })
-        .onConflictDoNothing({ target: articles.contentHash })
-        .returning({ id: articles.id });
-
-      if (rows.length > 0) inserted += 1;
+      byHash.set(contentHash, {
+        sourceId: source.id,
+        sector: source.sector,
+        title: item.title,
+        url: item.link,
+        author: item.creator ?? item.author ?? null,
+        publishedAt: publishedAt && !Number.isNaN(publishedAt.getTime()) ? publishedAt : null,
+        excerpt: item.contentSnippet ?? item.content ?? null,
+        contentHash,
+      });
     }
+
+    const values = [...byHash.values()];
+    const inserted =
+      values.length === 0
+        ? 0
+        : (await db.insert(articles).values(values).onConflictDoNothing({ target: articles.contentHash }).returning({ id: articles.id })).length;
 
     if (source.consecutiveFailures > 0) {
       await db.update(sources).set({ consecutiveFailures: 0 }).where(eq(sources.id, source.id));

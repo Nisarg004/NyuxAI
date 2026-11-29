@@ -351,6 +351,20 @@ and `npm run bench:tokens` (Curator input with and without story clustering, via
 `af2fbeb` for comparison. The legacy switches exist only for these benchmarks; production never
 sets them.
 
+## Draft post
+
+A reader turns a story from their own brief into a LinkedIn or X draft (`components/posts/draft-post.tsx`,
+shown under stories on the dashboard, archive and saved pages; never on the public landing page).
+`lib/posts/service.ts` orchestrates: ownership check (the digest item must belong to the reader), a
+slot reservation in `post_drafts` under a per-user advisory lock (`POST_DAILY_LIMIT`, default 10 per
+24h, failed attempts count), a Writer call, then a check (`lib/agents/post-writer.ts`) plus a
+deterministic unsupported-figure check (`lib/posts/rules.ts`). Flagged claims are shown to the reader;
+they do not block copying, and edits are not re-checked. Each attempt that reaches the model writes a
+`runs` row (kind `post`). Voice comes from `writing_profiles` (pasted past posts plus a distilled
+style guide, editable on the dashboard). Unlike the routes above, these are Server Actions
+(`app/posts/actions.ts`) that resolve the session and call the service directly; there is no API route.
+Nothing is posted to LinkedIn or X: the reader copies the text. Migration: `0014`.
+
 ## Not built
 
 Nothing outstanding from CC.md's phases 1–7. Still open on the product roadmap:

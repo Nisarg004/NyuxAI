@@ -288,3 +288,32 @@ export const sectorEditions = pgTable(
   },
   (t) => [uniqueIndex("sector_editions_sector_bucket_idx").on(t.sector, t.bucketStart)],
 );
+
+// A reader's own past posts and the style guide distilled from them, used to draft in their voice.
+export const writingProfiles = pgTable("writing_profiles", {
+  userId: uuid("user_id")
+    .primaryKey()
+    .references(() => users.id, { onDelete: "cascade" }),
+  samples: jsonb("samples").$type<string[]>().notNull(),
+  styleGuide: text("style_guide"),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+// One row per draft attempt. The row is written before any model call, so the daily cap counts
+// failed attempts too and parallel requests cannot slip past it.
+export const postDrafts = pgTable(
+  "post_drafts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    digestItemId: uuid("digest_item_id").references(() => digestItems.id, { onDelete: "set null" }),
+    platform: text("platform").$type<"linkedin" | "x">().notNull(),
+    content: text("content"),
+    unsupportedClaims: jsonb("unsupported_claims").$type<string[]>().notNull().default(sql`'[]'::jsonb`),
+    tokenCost: integer("token_cost").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("post_drafts_user_created_at_idx").on(t.userId, t.createdAt)],
+);

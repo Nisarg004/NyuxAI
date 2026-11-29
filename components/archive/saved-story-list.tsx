@@ -5,6 +5,7 @@ import Link from "next/link";
 import { toast } from "sonner";
 import { ArrowUpRight } from "lucide-react";
 import { unsaveStory } from "@/app/archive/actions";
+import { DraftPost } from "@/components/posts/draft-post";
 import type { SavedStory } from "@/lib/data/saved";
 
 type Story = Omit<SavedStory, "briefDate" | "savedAt"> & { briefLabel: string };
@@ -99,6 +100,7 @@ export function SavedStoryList({ stories }: { stories: Story[] }) {
               Unsave
             </button>
           </div>
+          <DraftPost digestItemId={story.id} sourceUrl={story.sourceUrl} />
         </article>
       ))}
     </div>

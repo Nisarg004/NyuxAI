@@ -54,6 +54,11 @@ export default function PrivacyPage() {
                 Your feedback on brief items: thumbs up, thumbs down and saves.
               </li>
               <li>
+                If you use Draft post: the past posts you paste, the writing
+                style summary made from them, the drafts we write for you, and
+                any claims our check flags in them.
+              </li>
+              <li>
                 A sign-in session cookie, so you stay signed in. We use no
                 advertising or tracking cookies.
               </li>
@@ -101,7 +106,10 @@ export default function PrivacyPage() {
                 <strong>OpenAI</strong> generates and personalises the summaries
                 in your brief. To do that we send it news articles plus your
                 role title, keywords and the feedback summary described above.
-                We don&rsquo;t send it your email address.
+                We don&rsquo;t send it your email address. If you use Draft post,
+                we also send it your pasted past posts, the take you type, and
+                the story, to write and check the draft. You can delete your
+                past posts from your dashboard.
               </li>
               <li>
                 <strong>Resend</strong> sends our emails, so it receives your

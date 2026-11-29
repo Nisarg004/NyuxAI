@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Check, ChevronDown } from "lucide-react";
 import { FeedbackButtons } from "./feedback-buttons";
+import { DraftPost } from "@/components/posts/draft-post";
 
 type Item = {
   id: string;
@@ -88,6 +89,7 @@ export function SectorSection({
                   <FeedbackButtons digestItemId={item.id} initial={existingFeedback[item.id] ?? null} />
                 )}
               </div>
+              {readOnly ? null : <DraftPost digestItemId={item.id} sourceUrl={item.sourceUrl} />}
             </article>
           ))}
         </div>

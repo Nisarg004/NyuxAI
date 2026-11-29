@@ -9,6 +9,8 @@ import { FirstBriefCta } from "@/components/dashboard/first-brief-cta";
 import { SendNowPanel } from "@/components/dashboard/send-now-panel";
 import { PreferencesCard } from "@/components/dashboard/preferences-card";
 import { DeleteAccount } from "@/components/dashboard/delete-account";
+import { WritingStyleCard } from "@/components/dashboard/writing-style-card";
+import { getWritingProfile } from "@/lib/posts/service";
 
 function greetingFor(hour: number): string {
   if (hour < 5) return "Good evening";
@@ -20,6 +22,7 @@ function greetingFor(hour: number): string {
 export default async function DashboardPage() {
   const { user, preferences } = await requireUser();
   const brief = await getDashboardBrief(user.id, preferences.timezone);
+  const writing = await getWritingProfile(user.id);
   const greeting = greetingFor(DateTime.now().setZone(safeTimezone(preferences.timezone)).hour);
   const firstName = user.name.trim().split(/\s+/)[0] ?? user.name;
 
@@ -90,6 +93,10 @@ export default async function DashboardPage() {
                 <SendNowPanel />
               </div>
             )}
+
+            <div className="panel p-5">
+              <WritingStyleCard samples={writing?.samples ?? []} styleGuide={writing?.styleGuide ?? null} />
+            </div>
 
             <DeleteAccount />
           </aside>

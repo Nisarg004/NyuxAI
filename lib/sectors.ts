@@ -1,4 +1,5 @@
 export const SECTORS = [
+  "AI",
   "Business",
   "Technology",
   "Healthcare",

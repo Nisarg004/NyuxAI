@@ -4,6 +4,7 @@ import { eq } from "drizzle-orm";
 import { db } from "./db";
 import { articles, runs, sources } from "./db/schema";
 import { runWithConcurrency } from "./concurrency";
+import { ingestWaves } from "./ingest-order";
 import { runRetention, type RetentionResult } from "./retention";
 import { indexRecentArticles, type StoryIndexResult } from "./story-index";
 
@@ -155,10 +156,13 @@ export async function runIngest(): Promise<IngestResult> {
     stageLog.push({ stage: "ingest", event: "start", at: new Date().toISOString(), sourceCount: activeSources.length });
 
     const feedEntries: FeedEntry[] = [];
-    await runWithConcurrency(activeSources, CONCURRENCY, async (source) => {
-      const entry = await fetchAndPersistFeed(source);
-      feedEntries.push(entry);
-    });
+    // One wave at a time: see ingest-order.ts for why AI feeds go first.
+    for (const wave of ingestWaves(activeSources)) {
+      await runWithConcurrency(wave, CONCURRENCY, async (source) => {
+        const entry = await fetchAndPersistFeed(source);
+        feedEntries.push(entry);
+      });
+    }
     stageLog.push(...feedEntries);
 
     const fetched = feedEntries.reduce((sum, e) => sum + (e.fetched ?? 0), 0);

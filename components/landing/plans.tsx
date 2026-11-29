@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 
 const FREE = [
   "A daily brief at the hour you choose",
-  "Any of five topics",
+  "Any of six topics",
   "Written for your role, if you tell us it",
   "Every past brief, kept in your archive",
   "Thumbs up or down on any story",

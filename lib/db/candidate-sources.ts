@@ -13,6 +13,22 @@ export type SeedSource = {
 // feeds below, each checked for stories in the last 24h. Apply to a live database
 // with `npm run db:sync-sources` (adds and switches off; never deletes).
 export const seedSources: SeedSource[] = [
+  // AI
+  // 2026-11-29: each feed below parsed with rss-parser and had an item in the last 7 days.
+  // Left out after failing that check: TechCrunch AI (403), VentureBeat AI (429), AI News and
+  // Google Research (connection errors), Inc42 AI (invalid XML), NVIDIA (no recent items).
+  { sector: "AI", name: "The Decoder", rssUrl: "https://the-decoder.com/feed/", weight: 3 },
+  { sector: "AI", name: "The Verge - AI", rssUrl: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", weight: 3 },
+  { sector: "AI", name: "Analytics India Magazine", rssUrl: "https://analyticsindiamag.com/feed/", weight: 3 },
+  { sector: "AI", name: "OpenAI News", rssUrl: "https://openai.com/news/rss.xml", weight: 3 },
+  { sector: "AI", name: "Google DeepMind", rssUrl: "https://deepmind.google/blog/rss.xml", weight: 3 },
+  { sector: "AI", name: "Hugging Face Blog", rssUrl: "https://huggingface.co/blog/feed.xml", weight: 2 },
+  { sector: "AI", name: "MIT Technology Review - AI", rssUrl: "https://www.technologyreview.com/topic/artificial-intelligence/feed", weight: 2 },
+  { sector: "AI", name: "Ars Technica - AI", rssUrl: "https://arstechnica.com/ai/feed/", weight: 2 },
+  { sector: "AI", name: "Wired - AI", rssUrl: "https://www.wired.com/feed/tag/ai/latest/rss", weight: 2 },
+  { sector: "AI", name: "Simon Willison", rssUrl: "https://simonwillison.net/atom/everything/", weight: 2 },
+  { sector: "AI", name: "MarkTechPost", rssUrl: "https://www.marktechpost.com/feed/", weight: 1 },
+
   // Business
   { sector: "Business", name: "Economic Times - Markets", rssUrl: "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms", weight: 3 },
   { sector: "Business", name: "Livemint - Companies", rssUrl: "https://www.livemint.com/rss/companies", weight: 3 },
